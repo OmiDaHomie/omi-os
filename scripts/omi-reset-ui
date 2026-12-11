@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Omi OS — One-Click Desktop UI Config Reset (scripts/omi-reset-ui)
+# Safely backs up ~/.config/hypr and ~/.config/quickshell into
+# ~/.config/omi-backup-<timestamp>/ and restores pristine defaults from
+# /etc/skel/.config/ (or the local omi-os repository fallback).
+# ==============================================================================
+set -euo pipefail
+
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
+STAMP="$(date +%Y%m%d-%H%M%S)"
+BACKUP_TARGET="$CONFIG_DIR/omi-backup-$STAMP"
+
+SCRIPT_PATH="$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || printf '%s' "${BASH_SOURCE[0]}")"
+REPO_FALLBACK="$(cd -- "$(dirname -- "$SCRIPT_PATH")/.." 2>/dev/null && pwd)/dotfiles"
+
+if [[ -d /etc/skel/.config/hypr ]] && [[ -d /etc/skel/.config/quickshell ]]; then
+    SOURCE_ROOT="/etc/skel/.config"
+elif [[ -d "$REPO_FALLBACK/hypr" ]] && [[ -d "$REPO_FALLBACK/quickshell" ]]; then
+    SOURCE_ROOT="$REPO_FALLBACK"
+else
+    printf '[Omi Reset] Error: Could not locate pristine defaults in /etc/skel/.config or %s\n' "$REPO_FALLBACK" >&2
+    exit 1
+fi
+
+AUTO_YES=0
+for arg in "$@"; do
+    [[ "$arg" == "-y" || "$arg" == "--yes" ]] && AUTO_YES=1
+done
+
+# When invoked from GUI button without TTY, proceed safely since everything is backed up!
+if [[ -t 0 ]] && [[ "$AUTO_YES" -eq 0 ]]; then
+    printf '\033[1;38;2;255;107;74m[Omi Reset]\033[0m Back up current Hyprland/Quickshell configs to %s and restore defaults? [Y/n] ' "$BACKUP_TARGET"
+    read -r ans
+    if [[ ! "${ans:-Y}" =~ ^[Yy]$ ]]; then
+        printf 'Cancelled — nothing was changed.\n'
+        exit 0
+    fi
+fi
+
+mkdir -p "$BACKUP_TARGET"
+
+for target in hypr quickshell; do
+    if [[ -e "$CONFIG_DIR/$target" || -L "$CONFIG_DIR/$target" ]]; then
+        mv "$CONFIG_DIR/$target" "$BACKUP_TARGET/$target"
+    fi
+    cp -a "$SOURCE_ROOT/$target" "$CONFIG_DIR/$target"
+done
+
+find "$CONFIG_DIR/hypr" -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
+
+# Re-apply optimal GPU environment variables
+if command -v omi-gpu-detect >/dev/null 2>&1; then
+    omi-gpu-detect "$CONFIG_DIR/hypr/gpu.conf" >/dev/null 2>&1 || true
+fi
+
+# Live-reload Hyprland & Quickshell immediately
+if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
+    hyprctl reload >/dev/null 2>&1 || true
+    pkill -x quickshell >/dev/null 2>&1 || true
+    nohup quickshell -p "$CONFIG_DIR/quickshell/shell.qml" >/dev/null 2>&1 &
+fi
+
+if command -v notify-send >/dev/null 2>&1; then
+    notify-send "Omi OS Config Restored" "Pristine layout restored! Previous config backed up to ~/.config/omi-backup-$STAMP"
+fi
+
+printf '\033[1;38;2;86;211;154m[Omi Reset]\033[0m Restored pristine Hyprland & Quickshell configs!\n'
+printf '  Previous config safely backed up at: %s\n' "$BACKUP_TARGET"

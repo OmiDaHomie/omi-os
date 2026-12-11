@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omi OS — Arch Linux · Hyprland + Quickshell</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- 3D Obsidian & Glowing Copper Waves Wallpaper -->
+  <div id="desktop"></div>
+  <div id="snap-preview"></div>
+
+  <!-- ======================================================================
+       SLIM FULL-WIDTH TOP BAR (TopBar.qml)
+       ====================================================================== -->
+  <header id="topbar">
+    <div class="tb-left">
+      <button id="btn-launcher" class="tb-brand" title="Open App Launcher (Super)">
+        <!-- Geometric Coral Aperture Ring SVG -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <polygon points="12,2 20.6,7 20.6,17 12,22 3.4,17 3.4,7" stroke="#E05A36" stroke-width="2.1" fill="rgba(224,90,54,0.12)"/>
+          <circle cx="12" cy="12" r="4.2" stroke="#FF784F" stroke-width="1.8"/>
+        </svg>
+        <span>Omi OS</span>
+      </button>
+
+      <div id="ws-bar" class="tb-workspaces" title="Click or scroll to switch workspaces">
+        <button class="ws-pill active" data-ws="1">[1]</button>
+        <button class="ws-pill" data-ws="2">[2]</button>
+        <button class="ws-pill" data-ws="3">[3]</button>
+        <button class="ws-pill" data-ws="4">[4]</button>
+      </div>
+
+      <span id="tb-active-title" class="tb-win-title">kitty: omi@omios:~</span>
+    </div>
+
+    <div class="tb-center">
+      <button id="btn-clock" class="tb-clock" title="Toggle Dashboard">Mon Oct 12, 10:24 AM</button>
+    </div>
+
+    <div class="tb-right">
+      <!-- Wi-Fi Vector -->
+      <button id="tb-wifi" class="tb-icon-btn" title="Toggle Wi-Fi">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/>
+        </svg>
+      </button>
+
+      <!-- Bluetooth Vector -->
+      <button id="tb-bt" class="tb-icon-btn" title="Toggle Bluetooth">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/>
+        </svg>
+      </button>
+
+      <!-- Volume Vector + Slim Coral Slider -->
+      <div style="display:inline-flex;align-items:center;gap:7px;">
+        <button id="tb-mute" class="tb-icon-btn" title="Mute / Unmute">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+        </button>
+        <input id="tb-vol" class="omi-slider tb-vol-slider" type="range" min="0" max="100" value="68" style="--pct:68%" />
+      </div>
+
+      <!-- Battery Vector + 80% -->
+      <div class="tb-battery" title="Battery: 80%">
+        <svg width="17" height="14" viewBox="0 0 24 16" fill="none">
+          <rect x="1" y="2" width="19" height="12" rx="2.5" stroke="currentColor" stroke-width="1.7"/>
+          <rect x="3.2" y="4.2" width="11.8" height="7.6" rx="1.2" fill="currentColor"/>
+          <path d="M22 6v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>80%</span>
+      </div>
+
+      <!-- Notification / Dashboard Bell -->
+      <button id="tb-bell" class="tb-icon-btn" title="Toggle Dashboard">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </button>
+
+      <!-- Power Button -->
+      <button id="tb-power" class="tb-icon-btn" title="Session & Reset">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/>
+        </svg>
+      </button>
+
+      <!-- ? Cheat Sheet Box -->
+      <button id="tb-help" class="tb-help-box" title="Keybind Cheat Sheet (Super + ?)">?</button>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       CENTERED DROPDOWN DASHBOARD (ControlCenter.qml)
+       ====================================================================== -->
+  <section id="dashboard-panel">
+    <div class="dash-header-bar">
+      <div class="dash-tabs">
+        <button class="dash-tab active" data-tab="main">Dashboard</button>
+        <button class="dash-tab" data-tab="safety">System &amp; Safety</button>
+        <button class="dash-tab" data-tab="perf">Studio</button>
+      </div>
+      <div class="dash-win-btns">
+        <button id="dash-min-btn" class="dash-ctrl-btn" title="Minimize / Collapse Dashboard">—</button>
+        <button id="dash-close-btn" class="dash-ctrl-btn close" title="Close Dashboard (Esc)">✕</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: DASHBOARD -->
+    <div id="tab-main">
+      <!-- 4 Quick Toggles -->
+      <div class="dash-toggles">
+        <button id="pill-wifi" class="toggle-pill active">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/></svg>
+          <span>Wi-Fi</span>
+        </button>
+        <button id="pill-bt" class="toggle-pill active">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/></svg>
+          <span>Bluetooth</span>
+        </button>
+        <button id="pill-night" class="toggle-pill">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Night Light</span>
+        </button>
+        <button id="pill-float" class="toggle-pill active">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+          <span id="pill-float-lbl">Floating Mode</span>
+        </button>
+      </div>
+
+      <!-- Dual Volume & Brightness Sliders -->
+      <div class="dash-sliders">
+        <div class="slider-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <input id="dash-vol" class="omi-slider" type="range" min="0" max="100" value="68" style="--pct:68%" />
+        </div>
+        <div class="slider-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <input id="dash-bright" class="omi-slider" type="range" min="45" max="110" value="95" style="--pct:76%" />
+        </div>
+      </div>
+
+      <!-- 3 Circular Ring Gauges (circumference = 2 * pi * 39 = 245) -->
+      <div class="dash-gauges">
+        <div class="gauge-card">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 96 96">
+              <circle class="ring-track" cx="48" cy="48" r="39"/>
+              <circle id="ring-gpu" class="ring-progress" cx="48" cy="48" r="39" stroke-dasharray="245" stroke-dashoffset="108"/>
+            </svg>
+            <div class="ring-center">
+              <span id="val-gpu" class="ring-val">38°C</span>
+              <span class="ring-sub">GPU temp</span>
+            </div>
+          </div>
+          <span id="foot-gpu" class="gauge-foot">12% Usage</span>
+        </div>
+
+        <div class="gauge-card">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 96 96">
+              <circle class="ring-track" cx="48" cy="48" r="39"/>
+              <circle id="ring-cpu" class="ring-progress" cx="48" cy="48" r="39" stroke-dasharray="245" stroke-dashoffset="92"/>
+            </svg>
+            <div class="ring-center">
+              <span id="val-cpu" class="ring-val">54°C</span>
+              <span class="ring-sub">CPU temp</span>
+            </div>
+          </div>
+          <span id="foot-cpu" class="gauge-foot">28% Usage</span>
+        </div>
+
+        <div class="gauge-card">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 96 96">
+              <circle class="ring-track" cx="48" cy="48" r="39"/>
+              <circle id="ring-mem" class="ring-progress" cx="48" cy="48" r="39" stroke-dasharray="245" stroke-dashoffset="68"/>
+            </svg>
+            <div class="ring-center">
+              <span id="val-mem" class="ring-val">4.2 GiB</span>
+              <span class="ring-sub">Memory</span>
+            </div>
+          </div>
+          <span class="gauge-foot">64 GiB Storage</span>
+        </div>
+      </div>
+
+      <!-- Slim Now Playing Bar -->
+      <div class="now-playing-bar">
+        <div class="np-left">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E05A36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+          </svg>
+          <span>Now Playing: <strong id="np-track">Rust Horizon</strong></span>
+        </div>
+        <div class="np-btns">
+          <button id="np-play" class="np-btn" title="Play">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          </button>
+          <button id="np-pause" class="np-btn" title="Pause">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <button id="np-next" class="np-btn" title="Next Track">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><rect x="17" y="5" width="2.5" height="14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: SYSTEM & SAFETY -->
+    <div id="tab-safety" style="display:none">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px;">
+        <button class="toggle-pill" style="height:44px;flex-direction:column;gap:2px" onclick="runSafetyAction('update')"><strong>Safe System Update</strong><small style="color:var(--text-dim);font-size:9.5px">Arch News + Btrfs</small></button>
+        <button class="toggle-pill" style="height:44px;flex-direction:column;gap:2px" onclick="runSafetyAction('snapshot')"><strong>Create Snapshot</strong><small style="color:var(--text-dim);font-size:9.5px">GRUB Btrfs Point</small></button>
+        <button class="toggle-pill" style="height:44px;flex-direction:column;gap:2px" onclick="runSafetyAction('reset')"><strong>Reset UI Config</strong><small style="color:var(--text-dim);font-size:9.5px">Backup + Restore</small></button>
+        <button class="toggle-pill" style="height:44px;flex-direction:column;gap:2px" onclick="runSafetyAction('displays')"><strong>Display Layout</strong><small style="color:var(--text-dim);font-size:9.5px">nwg-displays</small></button>
+      </div>
+      <button class="toggle-pill active" style="width:100%" onclick="openWelcomeWizard()">★ Open 3-Step First-Boot Welcome Wizard</button>
+    </div>
+
+    <!-- TAB 3: PERFORMANCE & HYPRLAND STUDIO -->
+    <div id="tab-perf" style="display:none">
+      <div class="studio-row">
+        <label><span>Window Corner Roundness</span><strong id="st-round-lbl">13 px</strong></label>
+        <input id="st-round" class="omi-slider" type="range" min="0" max="22" value="13" style="--pct:59%" />
+      </div>
+      <div class="studio-row">
+        <label><span>Frosted Kawase Blur</span><strong id="st-blur-lbl">22 px</strong></label>
+        <input id="st-blur" class="omi-slider" type="range" min="0" max="32" value="22" style="--pct:68%" />
+      </div>
+      <div class="studio-row">
+        <label><span>Tiling Window Gaps</span><strong id="st-gap-lbl">10 px</strong></label>
+        <input id="st-gap" class="omi-slider" type="range" min="4" max="24" value="10" style="--pct:30%" />
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button class="toggle-pill" style="flex:1" onclick="setWallpaperChoice('obsidian-waves.jpg')">Copper Waves</button>
+        <button class="toggle-pill" style="flex:1" onclick="setWallpaperChoice('obsidian-glow.svg')">Minimal Dark</button>
+        <button class="toggle-pill" style="flex:1" onclick="setWallpaperChoice('coral-horizon.svg')">Dusk Horizon</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       BOTTOM-RIGHT COMPACT WIDGETS (Sparklines, Mini Calendar, Shortcuts)
+       ====================================================================== -->
+  <aside id="br-widgets">
+    <div class="br-top-pair">
+      <!-- Dual Coral Waveform Sparklines -->
+      <div class="br-card spark-card">
+        <svg id="spark-svg" width="100%" height="76" viewBox="0 0 130 76" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E05A36" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#E05A36" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="22" x2="130" y2="22" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <line x1="0" y1="54" x2="130" y2="54" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <path id="spark-area-1" d="M0,30 L15,27 L30,29 L45,14 L60,26 L75,21 L90,28 L105,16 L120,25 L130,23 L130,40 L0,40 Z" fill="url(#sparkFill)"/>
+          <path id="spark-line-1" d="M0,30 L15,27 L30,29 L45,14 L60,26 L75,21 L90,28 L105,16 L120,25 L130,23" fill="none" stroke="#EA6944" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path id="spark-line-2" d="M0,62 L18,60 L36,63 L54,58 L72,61 L90,59 L108,62 L130,60" fill="none" stroke="#C85334" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Mini Calendar Square -->
+      <div class="br-card mini-cal-card">
+        <div id="mini-cal-grid" class="mini-cal-grid"></div>
+      </div>
+    </div>
+
+    <!-- Compact Shortcuts Reference Card -->
+    <div class="br-card shortcuts-card">
+      <div class="sc-title">Omi OS Shortcuts (Super Key)</div>
+      <div class="sc-cols">
+        <div>
+          <div class="sc-line"><span class="sc-key">Super + Enter</span><span class="sc-val">Terminal</span></div>
+          <div class="sc-line"><span class="sc-key">Super + E</span><span class="sc-val">Files</span></div>
+          <div class="sc-line"><span class="sc-key">Super + 1..4</span><span class="sc-val">Workspace</span></div>
+        </div>
+        <div class="sc-div"></div>
+        <div>
+          <div class="sc-line"><span class="sc-key">Super + Space</span><span class="sc-val">Float/Tile</span></div>
+          <div class="sc-line"><span class="sc-key">Super + Q</span><span class="sc-val">Close</span></div>
+          <div class="sc-line"><span class="sc-key">Super + ?</span><span class="sc-val">Cheat Sheet</span></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================================
+       WINDOWS LAYER
+       ====================================================================== -->
+  <main id="windows-layer"></main>
+
+  <!-- ======================================================================
+       CENTERED BOTTOM DOCK (Unified Omi OS Custom Dark-Glass Vector Icons)
+       ====================================================================== -->
+  <nav id="dock">
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <linearGradient id="omiTile" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#272C38"/>
+          <stop offset="100%" stop-color="#171A22"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- 1. Launcher (Omi Bento Grid) -->
+    <button class="dock-btn" data-dock="launcher" title="App Launcher (Super)">
+      <svg width="34" height="34" viewBox="0 0 36 36">
+        <rect x="2" y="2" width="32" height="32" rx="8.5" fill="url(#omiTile)" stroke="rgba(255,255,255,0.15)" stroke-width="1.1"/>
+        <rect x="9.5" y="9.5" width="7" height="7" rx="2" fill="#E6EAF2"/>
+        <rect x="19.5" y="9.5" width="7" height="7" rx="2" fill="#E05A36"/>
+        <rect x="9.5" y="19.5" width="7" height="7" rx="2" fill="#E6EAF2" fill-opacity="0.85"/>
+        <rect x="19.5" y="19.5" width="7" height="7" rx="2" fill="#E6EAF2" fill-opacity="0.55"/>
+      </svg>
+    </button>
+
+    <!-- 2. Terminal -->
+    <button class="dock-btn running" data-app="kitty" title="Terminal (kitty)">
+      <svg width="34" height="34" viewBox="0 0 36 36">
+        <rect x="2" y="2" width="32" height="32" rx="8.5" fill="url(#omiTile)" stroke="rgba(255,255,255,0.15)" stroke-width="1.1"/>
+        <polyline points="10,12.5 15.8,17.5 10,22.5" fill="none" stroke="#ECEFF6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="18" y1="22.5" x2="25.5" y2="22.5" stroke="#E05A36" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- 3. Files (Dolphin) -->
+    <button class="dock-btn" data-app="dolphin" title="Dolphin File Manager">
+      <svg width="34" height="34" viewBox="0 0 36 36">
+        <rect x="2" y="2" width="32" height="32" rx="8.5" fill="url(#omiTile)" stroke="rgba(255,255,255,0.15)" stroke-width="1.1"/>
+        <path d="M8.5 12.2c0-1.1.9-2 2-2h4.6l1.8 2h8.6c1.1 0 2 .9 2 2v9.6c0 1.1-.9 2-2 2h-15c-1.1 0-2-.9-2-2V12.2z" fill="rgba(255,255,255,0.12)" stroke="#CFD6E4" stroke-width="1.5" stroke-linejoin="round"/>
+        <line x1="12" y1="16.2" x2="24" y2="16.2" stroke="#E05A36" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- 4. Firefox Browser (Meridian Compass Globe) -->
+    <button class="dock-btn" data-app="firefox" title="Mozilla Firefox">
+      <svg width="34" height="34" viewBox="0 0 36 36">
+        <rect x="2" y="2" width="32" height="32" rx="8.5" fill="url(#omiTile)" stroke="rgba(255,255,255,0.15)" stroke-width="1.1"/>
+        <circle cx="18" cy="18" r="8.8" fill="none" stroke="#DCE2EE" stroke-width="1.5"/>
+        <ellipse cx="18" cy="18" rx="4.2" ry="8.8" fill="none" stroke="rgba(220,226,238,0.55)" stroke-width="1.2"/>
+        <line x1="9.5" y1="18" x2="26.5" y2="18" stroke="rgba(220,226,238,0.55)" stroke-width="1.2"/>
+        <polygon points="21.6,14.4 19.2,19.2 14.4,21.6 16.8,16.8" fill="#E05A36"/>
+      </svg>
+    </button>
+
+    <!-- 5. Omi App Store (Arch / AUR / Flatpak) -->
+    <button class="dock-btn" data-app="store" title="Omi App Store (bauh / Flatpak)">
+      <svg width="34" height="34" viewBox="0 0 36 36">
+        <rect x="2" y="2" width="32" height="32" rx="8.5" fill="url(#omiTile)" stroke="rgba(255,255,255,0.15)" stroke-width="1.1"/>
+        <rect x="10" y="14" width="16" height="12.5" rx="2.5" fill="rgba(255,255,255,0.10)" stroke="#ECEFF6" stroke-width="1.5"/>
+        <path d="M13.5 14v-1.2a4.5 4.5 0 0 1 9 0V14" fill="none" stroke="#E05A36" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="15" cy="18.5" r="1.1" fill="#E05A36"/>
+        <circle cx="21" cy="18.5" r="1.1" fill="#E05A36"/>
+      </svg>
+    </button>
+
+    <!-- 6. Control Center (Dual Tuning Sliders) -->
+    <button class="dock-btn" data-dock="dashboard" title="Toggle Dashboard">
+      <svg width="34" height="34" viewBox="0 0 36 36">
+        <rect x="2" y="2" width="32" height="32" rx="8.5" fill="url(#omiTile)" stroke="rgba(255,255,255,0.15)" stroke-width="1.1"/>
+        <rect x="9" y="11" width="18" height="5.2" rx="2.6" fill="rgba(255,255,255,0.15)"/>
+        <circle cx="23.5" cy="13.6" r="2.2" fill="#ECEFF6"/>
+        <rect x="9" y="19.8" width="18" height="5.2" rx="2.6" fill="#E05A36"/>
+        <circle cx="12.5" cy="22.4" r="2.2" fill="#FFFFFF"/>
+      </svg>
+    </button>
+
+    <div class="dock-divider"></div>
+
+    <!-- 6. Trash / App Uninstaller -->
+    <button class="dock-btn" data-dock="uninstall" title="Uninstall an App">
+      <svg width="34" height="34" viewBox="0 0 36 36">
+        <rect x="2" y="2" width="32" height="32" rx="8.5" fill="url(#omiTile)" stroke="rgba(255,255,255,0.15)" stroke-width="1.1"/>
+        <path d="M11.5 13h13l-1.1 12.2c-.1.9-.8 1.6-1.7 1.6h-7.4c-.9 0-1.6-.7-1.7-1.6L11.5 13z" fill="rgba(255,255,255,0.08)" stroke="#C8D0DF" stroke-width="1.5" stroke-linejoin="round"/>
+        <line x1="10" y1="12.5" x2="26" y2="12.5" stroke="#ECEFF6" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M15.2 12.2v-1.6c0-.5.4-.9.9-.9h3.8c.5 0 .9.4.9.9v1.6" fill="none" stroke="#C8D0DF" stroke-width="1.4"/>
+        <line x1="16" y1="16.5" x2="16" y2="23" stroke="rgba(236,239,246,0.5)" stroke-width="1.3" stroke-linecap="round"/>
+        <line x1="20" y1="16.5" x2="20" y2="23" stroke="rgba(236,239,246,0.5)" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- ======================================================================
+       DESKTOP RIGHT-CLICK CONTEXT MENU
+       ====================================================================== -->
+  <div id="ctx-menu">
+    <button class="ctx-btn" data-ctx="dashboard"><span>Open Dashboard</span><small style="color:var(--text-dim)">Super+I</small></button>
+    <button class="ctx-btn" data-ctx="float"><span id="ctx-float-lbl">Switch to Auto-Tile Mode</span><small style="color:var(--text-dim)">Mode</small></button>
+    <div class="ctx-hr"></div>
+    <button class="ctx-btn" data-ctx="kitty"><span>Open Terminal</span><small style="color:var(--text-dim)">Super+↵</small></button>
+    <button class="ctx-btn" data-ctx="thunar"><span>Open Files</span><small style="color:var(--text-dim)">Super+E</small></button>
+    <button class="ctx-btn" data-ctx="code"><span>Inspect Dotfiles</span><small style="color:var(--text-dim)">Code</small></button>
+    <div class="ctx-hr"></div>
+    <button class="ctx-btn" data-ctx="help"><span>Keybind Cheat Sheet</span><small style="color:var(--text-dim)">Super+?</small></button>
+  </div>
+
+  <!-- ======================================================================
+       APP LAUNCHER & FULL CHEAT SHEET MODALS
+       ====================================================================== -->
+  <div id="launcher-modal" class="modal-layer">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <input id="launcher-input" class="launcher-search" type="text" placeholder="Search applications, dotfiles, or settings…" />
+      <div id="launcher-results" style="display:flex;flex-direction:column;gap:4px;"></div>
+    </div>
+  </div>
+
+  <div id="help-modal" class="modal-layer">
+    <div class="modal-card" style="width:620px" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong style="font-size:14.5px">Omi OS — Zero-Friction Controls & Shortcuts</strong>
+        <button class="toggle-pill" style="padding:0 12px;height:27px" onclick="closeModals()">Esc</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12px;line-height:1.9;">
+        <div class="br-card" style="padding:12px">
+          <strong style="color:var(--coral-bright)">Mouse & Window Control</strong>
+          <div>Drag Any Edge/Corner — Resize window</div>
+          <div>Yellow / Green / Red Dots — Minimize / Maximize / Close</div>
+          <div>Right-Click Wallpaper — Desktop Quick Menu</div>
+          <div>Click Dock App — Launch / Focus / Minimize / Restore</div>
+        </div>
+        <div class="br-card" style="padding:12px">
+          <strong style="color:var(--coral-bright)">Keyboard Shortcuts</strong>
+          <div>Super (Tap) / Alt+Space — App Launcher</div>
+          <div>Super + Enter — Kitty Terminal</div>
+          <div>Super + E — Thunar File Manager</div>
+          <div>Super + Space — Toggle Floating / Tiling</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top-Right Power & Display Menu -->
+  <div id="power-menu" style="display:none;position:fixed;top:40px;right:12px;z-index:215;width:212px;padding:8px;border-radius:12px;background:rgba(23,26,33,0.94);border:1px solid rgba(255,255,255,0.14);backdrop-filter:blur(18px);box-shadow:0 16px 36px rgba(0,0,0,0.65);flex-direction:column;gap:4px;">
+    <button class="toggle-pill" style="justify-content:flex-start;height:34px;padding:0 10px" onclick="runPowerAction('displays')">Monitor Settings</button>
+    <button class="toggle-pill" style="justify-content:flex-start;height:34px;padding:0 10px" onclick="runPowerAction('lock')">Lock Screen</button>
+    <button class="toggle-pill" style="justify-content:flex-start;height:34px;padding:0 10px" onclick="runPowerAction('sleep')">Sleep</button>
+    <button class="toggle-pill" style="justify-content:flex-start;height:34px;padding:0 10px" onclick="runPowerAction('signout')">Sign Out</button>
+    <button class="toggle-pill" style="justify-content:flex-start;height:34px;padding:0 10px" onclick="runPowerAction('restart')">Restart</button>
+    <button class="toggle-pill" style="justify-content:flex-start;height:34px;padding:0 10px;border-color:rgba(224,92,92,0.45);color:#FF8A8A" onclick="runPowerAction('poweroff')">Power Off</button>
+  </div>
+
+  <!-- Toast Notification (SwayNC style) -->
+  <div id="omi-toast" style="position:fixed;top:46px;right:16px;z-index:220;max-width:340px;padding:11px 14px;border-radius:12px;background:rgba(24,27,34,0.92);border:1px solid rgba(255,107,74,0.45);color:#ECEFF6;font-size:12px;display:none;box-shadow:0 12px 34px rgba(0,0,0,0.6);"></div>
+
+  <!-- Uninstall App Modal (Triggered by Bottom Dock Trashcan) -->
+  <div id="uninstall-modal" class="modal-layer">
+    <div class="modal-card" style="width:480px" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div>
+          <strong style="font-size:14.5px">Which app would you like to delete?</strong>
+          <div style="font-size:11px;color:var(--text-sub)">Removes the package &amp; unused dependencies safely (pacman -Rns)</div>
+        </div>
+        <button class="dash-ctrl-btn" onclick="closeModals()">✕</button>
+      </div>
+      <input id="uninstall-search" class="launcher-search" type="text" placeholder="Search installed apps…" />
+      <div id="uninstall-list" style="display:flex;flex-direction:column;gap:5px;max-height:260px;overflow-y:auto;"></div>
+      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:11px;">
+        <button class="dash-ctrl-btn" style="width:auto;padding:0 9px;color:var(--coral-bright)" onclick="closeModals();spawnWindow('dolphin')">Open Deleted Files (Dolphin) ›</button>
+        <span style="color:var(--text-dim)">Click twice to confirm delete</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Step First-Boot Welcome Wizard Modal -->
+  <div id="welcome-modal" class="modal-layer">
+    <div class="modal-card" style="width:560px" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <strong id="wiz-title" style="font-size:15px">Welcome to Omi OS — Step 1 of 3</strong>
+          <div style="font-size:11px;color:var(--text-sub)">Beginner-First Arch Linux + Hyprland Onboarding</div>
+        </div>
+        <button class="toggle-pill" style="height:26px;padding:0 10px" onclick="closeModals()">Skip</button>
+      </div>
+      <div id="wiz-body" style="min-height:190px;margin-bottom:14px;"></div>
+      <div style="display:flex;justify-content:space-between;">
+        <button id="wiz-back" class="toggle-pill" style="padding:0 14px" onclick="wizStep(-1)">← Back</button>
+        <button id="wiz-next" class="toggle-pill active" style="padding:0 16px" onclick="wizStep(1)">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

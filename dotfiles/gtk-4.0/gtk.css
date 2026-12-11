@@ -1,0 +1,44 @@
+/* ============================================================================
+ * Omi OS — GTK 4.0 / Libadwaita Obsidian Glass & Warm Coral Overrides
+ * Palette: #0F1116 Base | #181B22 Elevated | #E05A36 / #FF6B4A Coral Accents
+ * ============================================================================ */
+
+@define-color accent_color #FF6B4A;
+@define-color accent_bg_color #E05A36;
+@define-color accent_fg_color #FFFFFF;
+
+@define-color window_bg_color #0F1116;
+@define-color window_fg_color #ECEFF6;
+
+@define-color view_bg_color #14171E;
+@define-color view_fg_color #ECEFF6;
+
+@define-color headerbar_bg_color #181B22;
+@define-color headerbar_fg_color #ECEFF6;
+@define-color headerbar_border_color rgba(255, 255, 255, 0.08);
+@define-color headerbar_backdrop_color #14171E;
+
+@define-color card_bg_color #181B22;
+@define-color card_fg_color #ECEFF6;
+@define-color card_shade_color rgba(0, 0, 0, 0.35);
+
+@define-color dialog_bg_color #181B22;
+@define-color dialog_fg_color #ECEFF6;
+
+@define-color popover_bg_color #181B22;
+@define-color popover_fg_color #ECEFF6;
+
+@define-color sidebar_bg_color #14171E;
+@define-color sidebar_fg_color #ECEFF6;
+@define-color sidebar_backdrop_color #12151B;
+
+window,
+dialog,
+popover > contents {
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+button {
+    border-radius: 10px;
+}

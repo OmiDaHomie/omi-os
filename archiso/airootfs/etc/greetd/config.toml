@@ -1,0 +1,11 @@
+[terminal]
+vt = 1
+
+# Auto-start Omi OS (Hyprland + Quickshell) via safe wrapper; falls back to tuigreet
+[default_session]
+command = "tuigreet --time --remember --cmd /usr/local/bin/omi-live-session"
+user = "greeter"
+
+[initial_session]
+command = "/usr/local/bin/omi-live-session"
+user = "omi"

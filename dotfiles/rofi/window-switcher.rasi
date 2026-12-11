@@ -1,0 +1,81 @@
+/* ============================================================================
+ * Omi OS — Rofi Alt+Tab Visual Window Switcher Theme
+ * Matches Quickshell Obsidian (#0F1116 / #181B22cc) & Coral (#FF6B4A) Glass
+ * ============================================================================ */
+
+* {
+    bg-base:      #0F1116E6;
+    bg-elevated:  #181B22CC;
+    bg-hover:     #232834CC;
+    coral:        #E05A36;
+    coral-bright: #FF6B4A;
+    fg-primary:   #ECEFF6;
+    fg-muted:     #9CA3B5;
+    border-glass: rgba(255, 255, 255, 8%);
+
+    background-color: transparent;
+    text-color:       @fg-primary;
+    font:             "Inter 11.5";
+}
+
+window {
+    width:            640px;
+    background-color: @bg-elevated;
+    border:           1px;
+    border-color:     @border-glass;
+    border-radius:    14px;
+    padding:          18px;
+}
+
+mainbox {
+    spacing:  12px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @bg-base;
+    border:           1px;
+    border-color:     @border-glass;
+    border-radius:    10px;
+    padding:          10px 14px;
+    spacing:          10px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color: @coral-bright;
+    font:       "Inter Bold 11.5";
+}
+
+entry {
+    placeholder:       "Switch open window…";
+    placeholder-color: @fg-muted;
+}
+
+listview {
+    lines:      6;
+    columns:    1;
+    spacing:    6px;
+    scrollbar:  false;
+    fixed-height: false;
+}
+
+element {
+    padding:       10px 14px;
+    spacing:       12px;
+    border-radius: 10px;
+}
+
+element selected.normal, element selected.active {
+    background-color: @coral;
+    text-color:       #FFFFFF;
+}
+
+element-icon {
+    size: 24px;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color:     inherit;
+}

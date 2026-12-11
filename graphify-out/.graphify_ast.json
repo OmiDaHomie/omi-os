@@ -1,0 +1,1941 @@
+{
+  "nodes": [
+    {
+      "id": "archiso_airootfs_root_customize_airootfs",
+      "label": "customize_airootfs.sh",
+      "file_type": "code",
+      "source_file": "archiso/airootfs/root/customize_airootfs.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "archiso_airootfs_root_customize_airootfs_sh__entry",
+      "label": "customize_airootfs.sh script",
+      "file_type": "code",
+      "source_file": "archiso/airootfs/root/customize_airootfs.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "archiso_profiledef",
+      "label": "profiledef.sh",
+      "file_type": "code",
+      "source_file": "archiso/profiledef.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "archiso_profiledef_sh__entry",
+      "label": "profiledef.sh script",
+      "file_type": "code",
+      "source_file": "archiso/profiledef.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "docker_entrypoint",
+      "label": "entrypoint.sh",
+      "file_type": "code",
+      "source_file": "docker/entrypoint.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "docker_entrypoint_sh__entry",
+      "label": "entrypoint.sh script",
+      "file_type": "code",
+      "source_file": "docker/entrypoint.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "dotfiles_hypr_scripts_desktop_mode",
+      "label": "desktop-mode.sh",
+      "file_type": "code",
+      "source_file": "dotfiles/hypr/scripts/desktop-mode.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "dotfiles_hypr_scripts_desktop_mode_sh__entry",
+      "label": "desktop-mode.sh script",
+      "file_type": "code",
+      "source_file": "dotfiles/hypr/scripts/desktop-mode.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "dotfiles_hypr_scripts_smart_snap",
+      "label": "smart-snap.sh",
+      "file_type": "code",
+      "source_file": "dotfiles/hypr/scripts/smart-snap.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "dotfiles_hypr_scripts_smart_snap_sh__entry",
+      "label": "smart-snap.sh script",
+      "file_type": "code",
+      "source_file": "dotfiles/hypr/scripts/smart-snap.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "dotfiles_hypr_scripts_window_minimize",
+      "label": "window-minimize.sh",
+      "file_type": "code",
+      "source_file": "dotfiles/hypr/scripts/window-minimize.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "dotfiles_hypr_scripts_window_minimize_sh__entry",
+      "label": "window-minimize.sh script",
+      "file_type": "code",
+      "source_file": "dotfiles/hypr/scripts/window-minimize.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "dotfiles_hypr_scripts_window_switcher",
+      "label": "window-switcher.sh",
+      "file_type": "code",
+      "source_file": "dotfiles/hypr/scripts/window-switcher.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "dotfiles_hypr_scripts_window_switcher_sh__entry",
+      "label": "window-switcher.sh script",
+      "file_type": "code",
+      "source_file": "dotfiles/hypr/scripts/window-switcher.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "dotfiles_hypr_wallpapers_apply_wallpaper",
+      "label": "apply-wallpaper.sh",
+      "file_type": "code",
+      "source_file": "dotfiles/hypr/wallpapers/apply-wallpaper.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "dotfiles_hypr_wallpapers_apply_wallpaper_sh__entry",
+      "label": "apply-wallpaper.sh script",
+      "file_type": "code",
+      "source_file": "dotfiles/hypr/wallpapers/apply-wallpaper.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "dotfiles_kitty_omi_greeting",
+      "label": "omi-greeting.sh",
+      "file_type": "code",
+      "source_file": "dotfiles/kitty/omi-greeting.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "dotfiles_kitty_omi_greeting_sh__entry",
+      "label": "omi-greeting.sh script",
+      "file_type": "code",
+      "source_file": "dotfiles/kitty/omi-greeting.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app",
+      "label": "app.js",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_state",
+      "label": "state",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_tracks",
+      "label": "TRACKS",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_apps",
+      "label": "APPS",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_arch_ascii",
+      "label": "ARCH_ASCII",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L34",
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_init",
+      "label": "init()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L47",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_spawnwindow",
+      "label": "spawnWindow()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L77",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_mountwindow",
+      "label": "mountWindow()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L111",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_renderwindowbody",
+      "label": "renderWindowBody()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L159",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_attachapplogic",
+      "label": "attachAppLogic()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L227",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_applylayout",
+      "label": "applyLayout()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L356",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_focuswindow",
+      "label": "focusWindow()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L416",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_closewindow",
+      "label": "closeWindow()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L423",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_toggleappfromdock",
+      "label": "toggleAppFromDock()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L433",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_begindrag",
+      "label": "beginDrag()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L449",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_beginresize",
+      "label": "beginResize()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L493",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_wiretopbar",
+      "label": "wireTopBar()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L527",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_wiredashboard",
+      "label": "wireDashboard()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L558",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_togglefloatingmode",
+      "label": "toggleFloatingMode()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L642",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_selecttrack",
+      "label": "selectTrack()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L658",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_setwallpaperchoice",
+      "label": "setWallpaperChoice()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L663",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_wiredockandmenus",
+      "label": "wireDockAndMenus()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L667",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_openlauncher",
+      "label": "openLauncher()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L729",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_renderlauncher",
+      "label": "renderLauncher()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L739",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_closemodals",
+      "label": "closeModals()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L758",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_updateclock",
+      "label": "updateClock()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L764",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_ticktelemetry",
+      "label": "tickTelemetry()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L773",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_app_renderminicalendar",
+      "label": "renderMiniCalendar()",
+      "file_type": "code",
+      "source_file": "preview/app.js",
+      "source_location": "L797",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_server",
+      "label": "server.js",
+      "file_type": "code",
+      "source_file": "preview/server.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_server_http",
+      "label": "http",
+      "file_type": "code",
+      "source_file": "preview/server.js",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_server_fs",
+      "label": "fs",
+      "file_type": "code",
+      "source_file": "preview/server.js",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_server_path",
+      "label": "path",
+      "file_type": "code",
+      "source_file": "preview/server.js",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_server_port",
+      "label": "PORT",
+      "file_type": "code",
+      "source_file": "preview/server.js",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_server_repo_root",
+      "label": "REPO_ROOT",
+      "file_type": "code",
+      "source_file": "preview/server.js",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_server_mime",
+      "label": "MIME",
+      "file_type": "code",
+      "source_file": "preview/server.js",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_server_listrepofiles",
+      "label": "listRepoFiles()",
+      "file_type": "code",
+      "source_file": "preview/server.js",
+      "source_location": "L25",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "preview_server_server",
+      "label": "server",
+      "file_type": "code",
+      "source_file": "preview/server.js",
+      "source_location": "L42",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_build_iso",
+      "label": "build-iso.sh",
+      "file_type": "code",
+      "source_file": "scripts/build-iso.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_build_iso_sh__entry",
+      "label": "build-iso.sh script",
+      "file_type": "code",
+      "source_file": "scripts/build-iso.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_build_iso_info",
+      "label": "info()",
+      "file_type": "code",
+      "source_file": "scripts/build-iso.sh",
+      "source_location": "L18",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_build_iso_err",
+      "label": "err()",
+      "file_type": "code",
+      "source_file": "scripts/build-iso.sh",
+      "source_location": "L19",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_install_local",
+      "label": "install-local.sh",
+      "file_type": "code",
+      "source_file": "scripts/install-local.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_install_local_sh__entry",
+      "label": "install-local.sh script",
+      "file_type": "code",
+      "source_file": "scripts/install-local.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_install_local_info",
+      "label": "info()",
+      "file_type": "code",
+      "source_file": "scripts/install-local.sh",
+      "source_location": "L42",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_install_local_ok",
+      "label": "ok()",
+      "file_type": "code",
+      "source_file": "scripts/install-local.sh",
+      "source_location": "L43",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_install_local_warn",
+      "label": "warn()",
+      "file_type": "code",
+      "source_file": "scripts/install-local.sh",
+      "source_location": "L44",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_install_local_run_cmd",
+      "label": "run_cmd()",
+      "file_type": "code",
+      "source_file": "scripts/install-local.sh",
+      "source_location": "L46",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_install_local_path",
+      "label": "PATH",
+      "file_type": "code",
+      "source_file": "scripts/install-local.sh",
+      "source_location": "L269",
+      "metadata": {
+        "language": "bash",
+        "kind": "code"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_launch_preview",
+      "label": "launch-preview.ps1",
+      "file_type": "code",
+      "source_file": "scripts/launch-preview.ps1",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_omi_gpu_detect",
+      "label": "omi-gpu-detect",
+      "file_type": "code",
+      "source_file": "scripts/omi-gpu-detect",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_omi_gpu_detect__entry",
+      "label": "omi-gpu-detect script",
+      "file_type": "code",
+      "source_file": "scripts/omi-gpu-detect",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_omi_gpu_detect_info",
+      "label": "info()",
+      "file_type": "code",
+      "source_file": "scripts/omi-gpu-detect",
+      "source_location": "L17",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_omi_reset_ui",
+      "label": "omi-reset-ui",
+      "file_type": "code",
+      "source_file": "scripts/omi-reset-ui",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_omi_reset_ui__entry",
+      "label": "omi-reset-ui script",
+      "file_type": "code",
+      "source_file": "scripts/omi-reset-ui",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_omi_update",
+      "label": "omi-update",
+      "file_type": "code",
+      "source_file": "scripts/omi-update",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "scripts_omi_update__entry",
+      "label": "omi-update script",
+      "file_type": "code",
+      "source_file": "scripts/omi-update",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast"
+    }
+  ],
+  "edges": [
+    {
+      "source": "archiso_airootfs_root_customize_airootfs",
+      "target": "archiso_airootfs_root_customize_airootfs_sh__entry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "archiso/airootfs/root/customize_airootfs.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "archiso_profiledef",
+      "target": "archiso_profiledef_sh__entry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "archiso/profiledef.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docker_entrypoint",
+      "target": "docker_entrypoint_sh__entry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docker/entrypoint.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "dotfiles_hypr_scripts_desktop_mode",
+      "target": "dotfiles_hypr_scripts_desktop_mode_sh__entry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "dotfiles/hypr/scripts/desktop-mode.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "dotfiles_hypr_scripts_smart_snap",
+      "target": "dotfiles_hypr_scripts_smart_snap_sh__entry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "dotfiles/hypr/scripts/smart-snap.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "dotfiles_hypr_scripts_window_minimize",
+      "target": "dotfiles_hypr_scripts_window_minimize_sh__entry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "dotfiles/hypr/scripts/window-minimize.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "dotfiles_hypr_scripts_window_switcher",
+      "target": "dotfiles_hypr_scripts_window_switcher_sh__entry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "dotfiles/hypr/scripts/window-switcher.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "dotfiles_hypr_wallpapers_apply_wallpaper",
+      "target": "dotfiles_hypr_wallpapers_apply_wallpaper_sh__entry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "dotfiles/hypr/wallpapers/apply-wallpaper.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "dotfiles_kitty_omi_greeting",
+      "target": "dotfiles_kitty_omi_greeting_sh__entry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "dotfiles/kitty/omi-greeting.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_state",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_tracks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_apps",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_arch_ascii",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_init",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_spawnwindow",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_mountwindow",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_renderwindowbody",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L159",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_attachapplogic",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L227",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_applylayout",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L356",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_focuswindow",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L416",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_closewindow",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L423",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_toggleappfromdock",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L433",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_begindrag",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L449",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_beginresize",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L493",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_wiretopbar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L527",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_wiredashboard",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L558",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_togglefloatingmode",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L642",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_selecttrack",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L658",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_setwallpaperchoice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L663",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_wiredockandmenus",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L667",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_openlauncher",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L729",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_renderlauncher",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L739",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_closemodals",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L758",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_updateclock",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L764",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_ticktelemetry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L773",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_renderminicalendar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L797",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_init",
+      "target": "preview_app_wiretopbar",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_init",
+      "target": "preview_app_wiredashboard",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_init",
+      "target": "preview_app_wiredockandmenus",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_init",
+      "target": "preview_app_renderminicalendar",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_init",
+      "target": "preview_app_updateclock",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_init",
+      "target": "preview_app_ticktelemetry",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "preview/app.js",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_init",
+      "target": "preview_app_spawnwindow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_spawnwindow",
+      "target": "preview_app_mountwindow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_spawnwindow",
+      "target": "preview_app_focuswindow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_spawnwindow",
+      "target": "preview_app_applylayout",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L108",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_mountwindow",
+      "target": "preview_app_renderwindowbody",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L126",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_mountwindow",
+      "target": "preview_app_focuswindow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L134",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_mountwindow",
+      "target": "preview_app_applylayout",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L141",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_mountwindow",
+      "target": "preview_app_closewindow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L143",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_mountwindow",
+      "target": "preview_app_begindrag",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L149",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_mountwindow",
+      "target": "preview_app_beginresize",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L152",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_mountwindow",
+      "target": "preview_app_attachapplogic",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L156",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_focuswindow",
+      "target": "preview_app_applylayout",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L420",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_closewindow",
+      "target": "preview_app_applylayout",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L430",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_toggleappfromdock",
+      "target": "preview_app_spawnwindow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L435",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_toggleappfromdock",
+      "target": "preview_app_focuswindow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L439",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_toggleappfromdock",
+      "target": "preview_app_applylayout",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L442",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_begindrag",
+      "target": "preview_app_focuswindow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L451",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_begindrag",
+      "target": "preview_app_applylayout",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L487",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_beginresize",
+      "target": "preview_app_focuswindow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L496",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_beginresize",
+      "target": "preview_app_applylayout",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L518",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_wiretopbar",
+      "target": "preview_app_applylayout",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L539",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_wiredashboard",
+      "target": "preview_app_applylayout",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L638",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_togglefloatingmode",
+      "target": "preview_app_applylayout",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L655",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_wiredockandmenus",
+      "target": "preview_app_toggleappfromdock",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L671",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_wiredockandmenus",
+      "target": "preview_app_focuswindow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L681",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_wiredockandmenus",
+      "target": "preview_app_spawnwindow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L683",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_wiredockandmenus",
+      "target": "preview_app_togglefloatingmode",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L710",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_wiredockandmenus",
+      "target": "preview_app_closemodals",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L721",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_wiredockandmenus",
+      "target": "preview_app_openlauncher",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L722",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_wiredockandmenus",
+      "target": "preview_app_applylayout",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "preview/app.js",
+      "source_location": "L726",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_openlauncher",
+      "target": "preview_app_renderlauncher",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L734",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_renderlauncher",
+      "target": "preview_app_closemodals",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L751",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app_renderlauncher",
+      "target": "preview_app_spawnwindow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/app.js",
+      "source_location": "L753",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_app",
+      "target": "preview_app_init",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "preview/app.js",
+      "source_location": "L810",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_server",
+      "target": "ref_http",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/server.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_server",
+      "target": "preview_server_http",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/server.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_server",
+      "target": "ref_fs",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/server.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_server",
+      "target": "preview_server_fs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/server.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_server",
+      "target": "ref_path",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/server.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_server",
+      "target": "preview_server_path",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/server.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_server",
+      "target": "preview_server_port",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/server.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_server",
+      "target": "preview_server_repo_root",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/server.js",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_server",
+      "target": "preview_server_mime",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/server.js",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_server",
+      "target": "preview_server_listrepofiles",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/server.js",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_server",
+      "target": "preview_server_server",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/server.js",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_server_listrepofiles",
+      "target": "preview_server_listrepofiles",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/server.js",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "preview_server_server",
+      "target": "preview_server_listrepofiles",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "preview/server.js",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_build_iso",
+      "target": "scripts_build_iso_sh__entry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/build-iso.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_build_iso",
+      "target": "scripts_build_iso_info",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/build-iso.sh",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_build_iso",
+      "target": "scripts_build_iso_err",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/build-iso.sh",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_build_iso_sh__entry",
+      "target": "scripts_build_iso_err",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/build-iso.sh",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_build_iso_sh__entry",
+      "target": "scripts_build_iso_info",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/build-iso.sh",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_install_local",
+      "target": "scripts_install_local_sh__entry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/install-local.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_install_local",
+      "target": "scripts_install_local_info",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/install-local.sh",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_install_local",
+      "target": "scripts_install_local_ok",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/install-local.sh",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_install_local",
+      "target": "scripts_install_local_warn",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/install-local.sh",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_install_local",
+      "target": "scripts_install_local_run_cmd",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/install-local.sh",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_install_local",
+      "target": "scripts_install_local_path",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/install-local.sh",
+      "source_location": "L269",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_install_local_sh__entry",
+      "target": "scripts_install_local_info",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/install-local.sh",
+      "source_location": "L133",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_install_local_sh__entry",
+      "target": "scripts_install_local_run_cmd",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/install-local.sh",
+      "source_location": "L134",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_install_local_sh__entry",
+      "target": "scripts_install_local_warn",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/install-local.sh",
+      "source_location": "L141",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_install_local_sh__entry",
+      "target": "scripts_install_local_ok",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/install-local.sh",
+      "source_location": "L196",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_omi_gpu_detect",
+      "target": "scripts_omi_gpu_detect__entry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/omi-gpu-detect",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_omi_gpu_detect",
+      "target": "scripts_omi_gpu_detect_info",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/omi-gpu-detect",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_omi_gpu_detect__entry",
+      "target": "scripts_omi_gpu_detect_info",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/omi-gpu-detect",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "call",
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_omi_reset_ui",
+      "target": "scripts_omi_reset_ui__entry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/omi-reset-ui",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "scripts_omi_update",
+      "target": "scripts_omi_update__entry",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/omi-update",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "failed_sources": [],
+  "skipped_sources": [
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\dotfiles\\gtk-3.0\\gtk.css",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\dotfiles\\gtk-4.0\\gtk.css",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\preview\\styles.css"
+  ],
+  "extracted_sources": [
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\archiso\\airootfs\\root\\customize_airootfs.sh",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\archiso\\profiledef.sh",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\docker\\entrypoint.sh",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\dotfiles\\gtk-3.0\\gtk.css",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\dotfiles\\gtk-4.0\\gtk.css",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\dotfiles\\hypr\\scripts\\desktop-mode.sh",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\dotfiles\\hypr\\scripts\\smart-snap.sh",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\dotfiles\\hypr\\scripts\\window-minimize.sh",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\dotfiles\\hypr\\scripts\\window-switcher.sh",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\dotfiles\\hypr\\wallpapers\\apply-wallpaper.sh",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\dotfiles\\kitty\\omi-greeting.sh",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\preview\\app.js",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\preview\\server.js",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\preview\\styles.css",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\scripts\\build-iso.sh",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\scripts\\install-local.sh",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\scripts\\launch-preview.ps1",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\scripts\\omi-gpu-detect",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\scripts\\omi-reset-ui",
+    "C:\\Users\\vladi\\.gemini\\antigravity\\scratch\\omi-os\\scripts\\omi-update"
+  ]
+}

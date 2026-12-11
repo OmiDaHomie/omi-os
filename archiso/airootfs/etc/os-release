@@ -1,0 +1,8 @@
+NAME="Omi OS"
+PRETTY_NAME="Omi OS (Arch Linux · Hyprland + Quickshell)"
+ID=omi-os
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;255;107;74"
+HOME_URL="https://github.com/omi-os/omi-os"
+LOGO=archlinux-logo

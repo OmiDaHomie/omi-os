@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Omi OS — Automatic GPU Environment Configurator (scripts/omi-gpu-detect)
+# Safely distinguishes dedicated NVIDIA, hybrid Optimus laptops (iGPU + NVIDIA),
+# AMD Radeon, Intel iGPU, and VMs without forcing broken GBM_BACKEND overrides.
+# ==============================================================================
+set -euo pipefail
+
+OUT_FILE="${1:-${XDG_CONFIG_HOME:-$HOME/.config}/hypr/gpu.conf}"
+mkdir -p "$(dirname "$OUT_FILE")"
+
+GPU_INFO=""
+if command -v lspci >/dev/null 2>&1; then
+    GPU_INFO="$(lspci -nn 2>/dev/null | grep -Ei 'VGA|3D|Display' || true)"
+fi
+
+HAS_NVIDIA=$(printf '%s' "$GPU_INFO" | grep -ciE 'NVIDIA|\[10de:' || true)
+HAS_AMD=$(printf '%s' "$GPU_INFO" | grep -ciE 'AMD|ATI|Radeon|\[1002:' || true)
+HAS_INTEL=$(printf '%s' "$GPU_INFO" | grep -ciE 'Intel|\[8086:' || true)
+
+info() { printf '\033[1;38;2;255;107;74m[Omi GPU]\033[0m %s\n' "$*"; }
+
+if (( HAS_NVIDIA > 0 && (HAS_INTEL > 0 || HAS_AMD > 0) )); then
+    info "Detected Hybrid Optimus Laptop (iGPU + NVIDIA) — keeping iGPU primary for Wayland & battery life."
+    cat << 'EOF' > "$OUT_FILE"
+# Auto-configured by omi-gpu-detect: Hybrid Optimus Laptop (iGPU Primary)
+# Use `prime-run <app>` to offload games/3D apps to the NVIDIA dGPU on demand.
+env = ELECTRON_OZONE_PLATFORM_HINT,auto
+EOF
+elif (( HAS_NVIDIA > 0 )); then
+    info "Detected Dedicated NVIDIA GPU — configuring Wayland explicit-sync env vars."
+    cat << 'EOF' > "$OUT_FILE"
+# Auto-configured by omi-gpu-detect: Dedicated NVIDIA Wayland Profile
+env = LIBVA_DRIVER_NAME,nvidia
+env = NVD_BACKEND,direct
+env = ELECTRON_OZONE_PLATFORM_HINT,auto
+EOF
+elif (( HAS_AMD > 0 )); then
+    info "Detected AMD Radeon GPU — configuring RADV Vulkan & RadeonSI VA-API."
+    cat << 'EOF' > "$OUT_FILE"
+# Auto-configured by omi-gpu-detect: AMD Radeon Vulkan/VA-API Profile
+env = LIBVA_DRIVER_NAME,radeonsi
+env = VDPAU_DRIVER,radeonsi
+env = ELECTRON_OZONE_PLATFORM_HINT,auto
+EOF
+elif (( HAS_INTEL > 0 )); then
+    info "Detected Intel Graphics — configuring ANV Vulkan & iHD VA-API."
+    cat << 'EOF' > "$OUT_FILE"
+# Auto-configured by omi-gpu-detect: Intel iHD Vulkan/VA-API Profile
+env = LIBVA_DRIVER_NAME,iHD
+env = ANV_VIDEO_DECODE,1
+env = ELECTRON_OZONE_PLATFORM_HINT,auto
+EOF
+elif printf '%s' "$GPU_INFO" | grep -qiE 'Virtio|QXL|VMware|VirtualBox|Hyper-V'; then
+    info "Detected Virtual Machine GPU — enabling software cursor fallback."
+    cat << 'EOF' > "$OUT_FILE"
+# Auto-configured by omi-gpu-detect: Virtualized Display Profile
+env = WLR_RENDERER_ALLOW_SOFTWARE,1
+env = ELECTRON_OZONE_PLATFORM_HINT,auto
+
+cursor {
+    no_hardware_cursors = true
+}
+EOF
+else
+    info "Writing generic Mesa Wayland GPU profile."
+    cat << 'EOF' > "$OUT_FILE"
+# Auto-configured by omi-gpu-detect: Standard Mesa Wayland Profile
+env = ELECTRON_OZONE_PLATFORM_HINT,auto
+EOF
+fi

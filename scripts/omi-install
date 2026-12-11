@@ -1,0 +1,311 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Omi OS — Guided Beginner Installer (scripts/omi-install)
+# Supports two modes:
+#   1) --mode wipe     : Wipes a whole disk (GPT UEFI + Btrfs @/@home/@snapshots)
+#   2) --mode dualboot : Formats ONLY one chosen partition as Btrfs, reuses the
+#                        existing Windows EFI System Partition untouched, and
+#                        enables os-prober so GRUB shows both Omi OS & Windows.
+# Can be invoked interactively in terminal OR non-interactively by InstallWizard.qml:
+#   sudo omi-install --mode wipe --disk /dev/vda --user alex --hostname omi-pc --tz UTC --kb us --pass-file /tmp/omi-pass
+#   sudo omi-install --mode dualboot --root-part /dev/nvme0n1p4 --efi-part /dev/nvme0n1p3 --user alex --hostname omi-pc --tz UTC --kb us --pass-file /tmp/omi-pass
+# ==============================================================================
+set -euo pipefail
+
+CORAL='\033[1;38;2;255;107;74m'
+GREEN='\033[1;38;2;86;211;154m'
+AMBER='\033[1;38;2;242;184;102m'
+RESET='\033[0m'
+
+if [[ "${EUID:-$(id -u)}" -ne 0 ]]; then
+    exec sudo "$0" "$@"
+fi
+
+MODE="wipe"
+DISK=""
+ROOT_PART=""
+EFI_PART=""
+USERNAME=""
+HOSTNAME_VAL="omi-pc"
+TIMEZONE="UTC"
+KEYMAP="us"
+PASS_FILE=""
+AUTO_CONFIRM=0
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --mode)      MODE="$2"; shift 2 ;;
+        --disk)      DISK="$2"; shift 2 ;;
+        --root-part) ROOT_PART="$2"; shift 2 ;;
+        --efi-part)  EFI_PART="$2"; shift 2 ;;
+        --user)      USERNAME="$2"; shift 2 ;;
+        --hostname)  HOSTNAME_VAL="$2"; shift 2 ;;
+        --tz)        TIMEZONE="$2"; shift 2 ;;
+        --kb)        KEYMAP="$2"; shift 2 ;;
+        --pass-file) PASS_FILE="$2"; shift 2 ;;
+        --yes)       AUTO_CONFIRM=1; shift ;;
+        *)           printf 'Unknown argument: %s\n' "$1" >&2; exit 1 ;;
+    esac
+done
+
+# Interactive 4-step fallback when launched from terminal without GUI args
+if [[ -z "$DISK" && -z "$ROOT_PART" ]]; then
+    printf '\n%b● Omi OS — Guided System Installer%b\n\n' "$CORAL" "$RESET"
+    printf 'Install mode:\n  1) Dual-Boot (install onto one existing partition, keep Windows & EFI)\n  2) Wipe Entire Disk (dedicated drive for Omi OS)\n'
+    read -rp "Choose [1/2, default 1]: " m_in
+    if [[ "${m_in:-1}" == "2" ]]; then
+        MODE="wipe"
+        lsblk -d -p -o NAME,SIZE,MODEL,TRAN | grep -Ev 'loop|sr[0-9]|rom'
+        printf '\n'
+        read -rp "1/4 Target disk to WIPE (e.g. /dev/vda or /dev/sda): " DISK
+    else
+        MODE="dualboot"
+        lsblk -p -o NAME,SIZE,FSTYPE,LABEL,PARTTYPE,TYPE | grep -Ev 'loop|sr[0-9]|rom'
+        printf '\n'
+        read -rp "1/4 Target partition to format for Omi OS (e.g. /dev/nvme0n1p4): " ROOT_PART
+        read -rp "    Existing EFI partition (leave blank to auto-detect): " EFI_PART
+    fi
+    read -rp "2/4 New username (lowercase, e.g. alex): " USERNAME
+    read -rp "    Computer hostname [omi-pc]: " h_in
+    HOSTNAME_VAL="${h_in:-omi-pc}"
+    read -rsp "    Password for $USERNAME: " USER_PASS; printf '\n'
+    read -rsp "    Confirm password: " USER_PASS2; printf '\n'
+    [[ "$USER_PASS" != "$USER_PASS2" || -z "$USER_PASS" ]] && { printf 'Passwords did not match.\n' >&2; exit 1; }
+    read -rp "3/4 Timezone [UTC] (e.g. America/New_York, Europe/Bucharest): " tz_in
+    TIMEZONE="${tz_in:-UTC}"
+    read -rp "    Keyboard layout [us]: " kb_in
+    KEYMAP="${kb_in:-us}"
+else
+    [[ -n "$PASS_FILE" && -f "$PASS_FILE" ]] || { printf 'Missing --pass-file\n' >&2; exit 1; }
+    USER_PASS="$(<"$PASS_FILE")"
+    rm -f "$PASS_FILE"
+fi
+
+# Normalize device paths (e.g., "dev/nvme0n1p4" -> "/dev/nvme0n1p4")
+normalize_dev() {
+    local d="$1"
+    [[ -z "$d" ]] && { printf ''; return; }
+    [[ "$d" == dev/* ]] && d="/$d"
+    [[ "$d" != /* && -b "/dev/$d" ]] && d="/dev/$d"
+    printf '%s' "$d"
+}
+DISK="$(normalize_dev "$DISK")"
+ROOT_PART="$(normalize_dev "$ROOT_PART")"
+EFI_PART="$(normalize_dev "$EFI_PART")"
+
+# Validate inputs strictly before touching disks
+[[ "$MODE" == "wipe" || "$MODE" == "dualboot" ]] || { printf 'Error: --mode must be wipe or dualboot.\n' >&2; exit 1; }
+[[ "$USERNAME" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]] || { printf 'Error: invalid username "%s".\n' "$USERNAME" >&2; exit 1; }
+
+if [[ "$MODE" == "dualboot" ]]; then
+    [[ -b "$ROOT_PART" ]] || { printf 'Error: %s is not a valid block device.\n' "$ROOT_PART" >&2; exit 1; }
+    [[ "$(lsblk -no TYPE "$ROOT_PART" 2>/dev/null | head -n1)" == "part" ]] || { printf 'Error: %s is not a partition (refusing to touch a whole disk in dualboot mode).\n' "$ROOT_PART" >&2; exit 1; }
+
+    # Auto-detect existing GPT EFI System Partition on the same disk (or any disk) if not passed
+    if [[ -z "$EFI_PART" ]]; then
+        PARENT_DISK="/dev/$(lsblk -no PKNAME "$ROOT_PART" | head -n1)"
+        EFI_PART="$(lsblk -lnpo NAME,PARTTYPE "$PARENT_DISK" | awk 'tolower($2)=="c12a7328-f81f-11d2-ba4b-00a0c93ec93b"{print $1; exit}')"
+        if [[ -z "$EFI_PART" ]]; then
+            EFI_PART="$(lsblk -lnpo NAME,PARTTYPE | awk 'tolower($2)=="c12a7328-f81f-11d2-ba4b-00a0c93ec93b"{print $1; exit}')"
+        fi
+    fi
+    [[ -b "$EFI_PART" ]] || { printf 'Error: could not find an existing UEFI System Partition.\n' >&2; exit 1; }
+    [[ "$ROOT_PART" != "$EFI_PART" ]] || { printf 'Error: root partition and EFI partition cannot be the same.\n' >&2; exit 1; }
+    EFI_FS="$(blkid -s TYPE -o value "$EFI_PART" 2>/dev/null || true)"
+    [[ "$EFI_FS" =~ ^(vfat|fat32|fat16)$ ]] || { printf 'Error: EFI partition %s is "%s", expected FAT32/vfat.\n' "$EFI_PART" "$EFI_FS" >&2; exit 1; }
+else
+    [[ -b "$DISK" ]] || { printf 'Error: %s is not a valid block device.\n' "$DISK" >&2; exit 1; }
+fi
+
+if [[ "$AUTO_CONFIRM" -ne 1 ]]; then
+    printf '\n%b4/4 Confirm Installation:%b\n' "$AMBER" "$RESET"
+    if [[ "$MODE" == "dualboot" ]]; then
+        printf '  Mode     : Dual-Boot (Windows & other partitions UNTOUCHED)\n'
+        printf '  Target   : %s (ONLY this partition will be formatted as Btrfs)\n' "$ROOT_PART"
+        printf '  EFI      : %s (reused without formatting)\n' "$EFI_PART"
+    else
+        printf '  Mode     : Wipe Entire Disk\n'
+        printf '  Disk     : %s (ALL DATA WILL BE ERASED)\n' "$DISK"
+    fi
+    printf '  Layout   : Btrfs (@, @home, @snapshots) + GRUB Rollback + os-prober\n'
+    printf '  Account  : %s@%s  (Timezone: %s, Keymap: %s)\n\n' "$USERNAME" "$HOSTNAME_VAL" "$TIMEZONE" "$KEYMAP"
+    read -rp "Type INSTALL to begin: " confirm
+    [[ "$confirm" == "INSTALL" ]] || { printf 'Cancelled.\n'; exit 0; }
+fi
+
+umount -R /mnt 2>/dev/null || true
+
+if [[ "$MODE" == "dualboot" ]]; then
+    printf '\n%b[1/6]%b Formatting ONLY %s as Btrfs (keeping EFI %s & Windows untouched)...\n' "$CORAL" "$RESET" "$ROOT_PART" "$EFI_PART"
+    umount "$ROOT_PART" 2>/dev/null || true
+    # Wipe stale NTFS/FAT superblock signatures so blkid/udev & kernel never mis-detect NTFS
+    wipefs -af "$ROOT_PART"
+    mkfs.btrfs -f -L OMI_ROOT "$ROOT_PART"
+    PARENT_DISK="/dev/$(lsblk -no PKNAME "$ROOT_PART" | head -n1)"
+    partprobe "$PARENT_DISK" 2>/dev/null || true
+    udevadm settle --timeout=10 2>/dev/null || sleep 1
+else
+    # Partition suffix helper (nvme0n1p1 vs sda1 / vda1)
+    PART_PRE="$DISK"
+    [[ "$DISK" =~ [0-9]$ ]] && PART_PRE="${DISK}p"
+    EFI_PART="${PART_PRE}1"
+    ROOT_PART="${PART_PRE}2"
+
+    printf '\n%b[1/6]%b Partitioning %s (UEFI GPT + Btrfs)...\n' "$CORAL" "$RESET" "$DISK"
+    wipefs -af "$DISK"
+    sgdisk -Z "$DISK"
+    sgdisk -n 1:0:+512M -t 1:ef00 -c 1:"OMI_EFI" "$DISK"
+    sgdisk -n 2:0:0     -t 2:8300 -c 2:"OMI_ROOT" "$DISK"
+    partprobe "$DISK"
+    udevadm settle --timeout=10 2>/dev/null || sleep 1
+
+    mkfs.fat -F32 "$EFI_PART"
+    wipefs -af "$ROOT_PART"
+    mkfs.btrfs -f -L OMI_ROOT "$ROOT_PART"
+    udevadm settle --timeout=10 2>/dev/null || sleep 1
+fi
+
+printf '%b[2/6]%b Creating Btrfs subvolumes (@, @home, @snapshots)...\n' "$CORAL" "$RESET"
+mount -t btrfs "$ROOT_PART" /mnt
+btrfs subvolume create /mnt/@
+btrfs subvolume create /mnt/@home
+btrfs subvolume create /mnt/@snapshots
+umount /mnt
+
+BTRFS_OPTS="noatime,compress=zstd,space_cache=v2"
+mount -t btrfs -o "${BTRFS_OPTS},subvol=@" "$ROOT_PART" /mnt
+mkdir -p /mnt/{home,.snapshots,boot/efi}
+mount -t btrfs -o "${BTRFS_OPTS},subvol=@home" "$ROOT_PART" /mnt/home
+mount -t btrfs -o "${BTRFS_OPTS},subvol=@snapshots" "$ROOT_PART" /mnt/.snapshots
+mount "$EFI_PART" /mnt/boot/efi
+
+printf '%b[3/6]%b Installing Omi OS base & desktop packages via pacstrap...\n' "$CORAL" "$RESET"
+pacstrap -K /mnt \
+    base linux linux-firmware amd-ucode intel-ucode \
+    btrfs-progs snapper snap-pac grub-btrfs inotify-tools reflector pacman-contrib pkgfile \
+    grub os-prober efibootmgr dosfstools ntfs-3g exfatprogs sudo zsh zsh-completions \
+    networkmanager nm-connection-editor network-manager-applet wpa_supplicant \
+    bluez bluez-utils blueman pipewire pipewire-alsa pipewire-pulse wireplumber pavucontrol \
+    playerctl brightnessctl power-profiles-daemon cups flatpak pciutils \
+    mesa vulkan-radeon vulkan-intel vulkan-icd-loader libva-mesa-driver intel-media-driver \
+    greetd greetd-tuigreet hyprland hyprlock hyprsunset quickshell swaync libnotify \
+    hyprpolkitagent xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
+    xdg-user-dirs xdg-utils qt6-base qt6-declarative qt6-wayland qt6-svg qt6ct \
+    kitty dolphin kio-extras ark breeze breeze-icons gvfs gvfs-mtp gvfs-smb \
+    firefox rofi fastfetch swaybg grim slurp satty wf-recorder wl-clipboard cliphist \
+    nwg-displays nwg-look jq librsvg python git curl htop nano \
+    inter-font ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji papirus-icon-theme gnome-themes-extra
+
+genfstab -U /mnt >> /mnt/etc/fstab
+
+printf '%b[4/6]%b Copying Omi OS dotfiles, safety tools & branding...\n' "$CORAL" "$RESET"
+mkdir -p /mnt/etc/skel/.config /mnt/usr/local/bin /mnt/etc/greetd
+cp -a /etc/skel/. /mnt/etc/skel/
+cp -a /usr/local/bin/omi-* /mnt/usr/local/bin/ 2>/dev/null || true
+cp -a /etc/os-release /mnt/etc/os-release 2>/dev/null || true
+
+# Installed system uses interactive tuigreet login (NOT Live ISO passwordless auto-login)
+cat << 'GREET_EOF' > /mnt/etc/greetd/config.toml
+[terminal]
+vt = 1
+
+[default_session]
+command = "tuigreet --time --remember --remember-user-session --cmd Hyprland"
+user = "greeter"
+GREET_EOF
+
+printf '%b[5/6]%b Configuring user, timezone, password-protected sudo & GRUB...\n' "$CORAL" "$RESET"
+arch-chroot /mnt /bin/bash -euo pipefail << CHROOT_EOF
+ln -sf "/usr/share/zoneinfo/${TIMEZONE}" /etc/localtime
+hwclock --systohc
+sed -i 's/^#\(en_US\.UTF-8 UTF-8\)/\1/' /etc/locale.gen
+locale-gen
+echo "LANG=en_US.UTF-8" > /etc/locale.conf
+echo "KEYMAP=${KEYMAP}" > /etc/vconsole.conf
+echo "${HOSTNAME_VAL}" > /etc/hostname
+
+# Create user with password-protected sudo (NEVER NOPASSWD on installed systems)
+useradd -m -G wheel,video,audio,input -s /usr/bin/zsh "${USERNAME}"
+printf '%s:%s\n' "${USERNAME}" "${USER_PASS}" | chpasswd
+printf 'root:%s\n' "${USER_PASS}" | chpasswd
+echo "%wheel ALL=(ALL:ALL) ALL" > /etc/sudoers.d/10-wheel
+chmod 440 /etc/sudoers.d/10-wheel
+
+# Auto-detect GPU profile for installed user
+if command -v omi-gpu-detect >/dev/null 2>&1; then
+    su - "${USERNAME}" -c "omi-gpu-detect \$HOME/.config/hypr/gpu.conf" || true
+fi
+
+# Enable desktop services
+systemctl enable NetworkManager bluetooth cups power-profiles-daemon greetd grub-btrfsd
+
+# Clean GRUB branding, last-booted OS memory & dual-boot os-prober
+set_grub_opt() {
+    local key="\$1" val="\$2"
+    if grep -q "^#\?\${key}=" /etc/default/grub; then
+        sed -i "s|^#\?\${key}=.*|\${key}=\${val}|" /etc/default/grub
+    else
+        printf '%s=%s\n' "\$key" "\$val" >> /etc/default/grub
+    fi
+}
+set_grub_opt GRUB_DISTRIBUTOR '"Omi OS"'
+set_grub_opt GRUB_DEFAULT saved
+set_grub_opt GRUB_SAVEDEFAULT true
+set_grub_opt GRUB_DISABLE_OS_PROBER false
+
+# Prevent cluttered duplicate "(EFI BootNext)" entries (leftover OS/USB NVRAM entries)
+chmod -x /etc/grub.d/*bootnext* 2>/dev/null || true
+if [[ -f /etc/grub.d/30_uefi-firmware ]] && grep -qi 'BootNext' /etc/grub.d/30_uefi-firmware; then
+    cat << 'UEFI_EOF' > /etc/grub.d/30_uefi-firmware
+#!/bin/sh
+set -e
+cat << 'MENU_EOF'
+if [ "\$grub_platform" = "efi" ]; then
+    fwsetup --is-supported
+    if [ "\$?" = 0 ]; then
+        menuentry 'UEFI Firmware Settings' \$menuentry_id_option 'uefi-firmware' {
+            fwsetup
+        }
+    fi
+fi
+MENU_EOF
+UEFI_EOF
+    chmod 755 /etc/grub.d/30_uefi-firmware
+fi
+
+# Install GRUB UEFI bootloader (in dualboot mode, avoid --removable so Windows fallback EFI is untouched)
+if [[ "${MODE}" == "dualboot" ]]; then
+    grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id="OmiOS"
+else
+    grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id="OmiOS" --removable
+fi
+grub-mkconfig -o /boot/grub/grub.cfg
+
+# Belt-and-suspenders: strip any remaining (EFI BootNext) menuentry blocks from grub.cfg
+awk '
+    /^[[:space:]]*menuentry .*\(EFI BootNext\)/ { skip=1; depth=0 }
+    skip {
+        for (i=1; i<=length(\$0); i++) {
+            c = substr(\$0, i, 1)
+            if (c == "{") depth++
+            else if (c == "}") depth--
+        }
+        if (depth <= 0 && /}/) skip=0
+        next
+    }
+    { print }
+' /boot/grub/grub.cfg > /boot/grub/grub.cfg.tmp && mv /boot/grub/grub.cfg.tmp /boot/grub/grub.cfg
+CHROOT_EOF
+
+printf '%b[6/6]%b Finalizing & unmounting...\n' "$CORAL" "$RESET"
+sync
+# Terminate any background chroot processes (e.g. gpg-agent, dirmngr, dbus) still holding /mnt open
+if command -v fuser >/dev/null 2>&1; then
+    fuser -km /mnt 2>/dev/null || true
+    sleep 1
+fi
+umount -R /mnt 2>/dev/null || umount -lR /mnt
+
+printf '\n%b✓ Omi OS installation complete!%b Remove the ISO/USB and reboot into your new system.\n' "$GREEN" "$RESET"
+read -rp "Press Enter to close (or type 'reboot' to restart now): " fin
+[[ "$fin" == "reboot" ]] && reboot

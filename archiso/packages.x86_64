@@ -1,0 +1,140 @@
+# ==============================================================================
+# Omi OS — Official Arch Linux [core] + [extra] Package Manifest (x86_64)
+# Includes Btrfs rollback pipeline, hardware acceleration, and desktop QoL suite.
+# (AUR apps like `bauh` are installed seamlessly by scripts/install-local.sh
+# or the First-Boot Welcome Wizard.)
+# ==============================================================================
+
+# --- Base Kernel, Firmware, Boot & Btrfs Rollback Pipeline ---
+base
+linux
+linux-firmware
+amd-ucode
+intel-ucode
+btrfs-progs
+snapper
+snap-pac
+grub-btrfs
+inotify-tools
+reflector
+pacman-contrib
+pkgfile
+mkinitcpio
+mkinitcpio-archiso
+syslinux
+grub
+os-prober
+efibootmgr
+dosfstools
+ntfs-3g
+exfatprogs
+mtools
+squashfs-tools
+archinstall
+arch-install-scripts
+gptfdisk
+parted
+sudo
+bash-completion
+zsh
+zsh-completions
+
+# --- GPU Drivers, Hardware Detection & System Services ---
+pciutils
+mesa
+vulkan-radeon
+vulkan-intel
+vulkan-icd-loader
+libva-mesa-driver
+intel-media-driver
+power-profiles-daemon
+cups
+system-config-printer
+flatpak
+
+# --- Networking, Audio (PipeWire) & Bluetooth ---
+networkmanager
+network-manager-applet
+nm-connection-editor
+wpa_supplicant
+bluez
+bluez-utils
+blueman
+pipewire
+pipewire-alsa
+pipewire-pulse
+pipewire-jack
+wireplumber
+pavucontrol
+playerctl
+brightnessctl
+
+# --- Display Manager (Live Auto-Login to Hyprland) ---
+greetd
+greetd-tuigreet
+
+# --- Hyprland, Quickshell & Notifications Core ---
+hyprland
+hyprlock
+hyprsunset
+quickshell
+swaync
+libnotify
+hyprpolkitagent
+xdg-desktop-portal
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+xdg-user-dirs
+xdg-utils
+qt6-base
+qt6-declarative
+qt6-wayland
+qt6-svg
+qt6ct
+wayland-protocols
+
+# --- Omi OS Default Apps & Pre-Wired Beginner Utilities ---
+kitty
+dolphin
+kio-extras
+ark
+breeze
+breeze-icons
+gvfs
+gvfs-mtp
+gvfs-smb
+tumbler
+file-roller
+galculator
+firefox
+rofi
+fastfetch
+swaybg
+grim
+slurp
+satty
+wf-recorder
+wl-clipboard
+cliphist
+nwg-displays
+nwg-look
+imv
+jq
+librsvg
+python
+nano
+vim
+git
+curl
+htop
+
+# --- Fonts, Icons & Dark GTK Theme Support ---
+inter-font
+ttf-jetbrains-mono-nerd
+noto-fonts
+noto-fonts-cjk
+noto-fonts-emoji
+papirus-icon-theme
+gnome-themes-extra
+adwaita-icon-theme
+gsettings-desktop-schemas

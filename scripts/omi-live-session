@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Omi OS — Live Session Launcher (/usr/local/bin/omi-live-session)
+# Guarantees /home/omi has dotfiles, detects GPU, starts Hyprland cleanly,
+# and falls back to an interactive shell with error logs instead of a black screen.
+# ==============================================================================
+set -u
+
+export XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=Hyprland
+export XDG_SESSION_DESKTOP=Hyprland
+
+# Belt-and-suspenders: ensure dotfiles exist in $HOME
+if [[ ! -f "$HOME/.config/hypr/hyprland.conf" && -d /etc/skel/.config ]]; then
+    mkdir -p "$HOME/.config"
+    cp -rn /etc/skel/. "$HOME/" 2>/dev/null || true
+fi
+
+# Generate GPU env profile on first start
+if command -v omi-gpu-detect >/dev/null 2>&1; then
+    omi-gpu-detect "$HOME/.config/hypr/gpu.conf" >/dev/null 2>&1 || true
+fi
+
+# If booted with nomodeset / Safe Graphics, force software rendering cleanly
+if grep -qw 'nomodeset' /proc/cmdline 2>/dev/null; then
+    export WLR_RENDERER_ALLOW_SOFTWARE=1
+    export LIBGL_ALWAYS_SOFTWARE=1
+fi
+
+LOG_FILE="/tmp/omi-hyprland.log"
+if command -v start-hyprland >/dev/null 2>&1; then
+    start-hyprland >"$LOG_FILE" 2>&1
+else
+    Hyprland >"$LOG_FILE" 2>&1
+fi
+RC=$?
+
+# If Hyprland exited abnormally, show why instead of looping on a black screen
+if [[ "$RC" -ne 0 ]]; then
+    clear
+    printf '\033[1;38;2;255;107;74m● Omi OS Live Desktop exited (code %d)\033[0m\n\n' "$RC"
+    tail -n 25 "$LOG_FILE" 2>/dev/null || true
+    printf '\nYou can still install Omi OS right here by running:\n  \033[1msudo omi-install\033[0m\n\n'
+    exec /usr/bin/zsh
+fi

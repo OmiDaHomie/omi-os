@@ -1,0 +1,13 @@
+# Build outputs & VM images (too large for Git)
+out/
+build/
+*.iso
+*.qcow2
+*.img
+
+# Local caches / logs
+*.log
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db

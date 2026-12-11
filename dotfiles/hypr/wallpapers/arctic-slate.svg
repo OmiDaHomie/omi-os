@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1440" width="2560" height="1440">
+  <defs>
+    <linearGradient id="daySlate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E9ECF2"/>
+      <stop offset="55%" stop-color="#DCE1EC"/>
+      <stop offset="100%" stop-color="#CFD6E6"/>
+    </linearGradient>
+    <radialGradient id="warmTouch" cx="78%" cy="24%" r="50%">
+      <stop offset="0%" stop-color="#FF6B4A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#DCE1EC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="2560" height="1440" fill="url(#daySlate)"/>
+  <rect width="2560" height="1440" fill="url(#warmTouch)"/>
+</svg>

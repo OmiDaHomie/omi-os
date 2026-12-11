@@ -1,0 +1,62 @@
+/* ============================================================================
+ * Omi OS — GTK 3.0 Dark Obsidian & Warm Coral Theme Overrides
+ * Palette: #0F1116 Base | #181B22 Elevated | #E05A36 / #FF6B4A Coral Accents
+ * ============================================================================ */
+
+@define-color theme_bg_color #0F1116;
+@define-color theme_fg_color #ECEFF6;
+@define-color theme_base_color #181B22;
+@define-color theme_text_color #ECEFF6;
+@define-color theme_selected_bg_color #E05A36;
+@define-color theme_selected_fg_color #FFFFFF;
+@define-color insensitive_bg_color #13161D;
+@define-color insensitive_fg_color #6E768A;
+@define-color borders rgba(255, 255, 255, 0.08);
+
+window,
+dialog,
+.background {
+    background-color: #0F1116;
+    color: #ECEFF6;
+}
+
+headerbar,
+.titlebar {
+    background-image: none;
+    background-color: #181B22;
+    color: #ECEFF6;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+}
+
+.sidebar,
+placessidebar,
+scrolledwindow.sidebar {
+    background-color: #14171E;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+entry,
+button {
+    border-radius: 10px;
+}
+
+button.suggested-action,
+selection,
+*:selected {
+    background-image: none;
+    background-color: #E05A36;
+    color: #FFFFFF;
+}
+
+button.suggested-action:hover {
+    background-color: #FF6B4A;
+}
+
+menu,
+popover,
+.csd popover.background {
+    background-color: #181B22;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+}

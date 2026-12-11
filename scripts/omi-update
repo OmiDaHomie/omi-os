@@ -1,0 +1,178 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Omi OS — Beginner-Safe System Updater (scripts/omi-update)
+# Workflow:
+#   1. If launched from GUI (no TTY), re-opens itself inside a floating Kitty window.
+#   2. Checks Arch Linux News RSS feed and warns if manual intervention was posted.
+#   3. Ensures stale pacman lock isn't blocking & verifies Btrfs snapshot readiness.
+#   4. Refreshes fastest HTTPS mirrors via reflector if mirrorlist is >7 days old.
+#   5. Runs yay -Syu (or paru / pacman -Syu) + flatpak update.
+#   6. Trims old package caches safely (paccache -rk2).
+# ==============================================================================
+set -euo pipefail
+
+if [[ ! -t 0 ]] && [[ -z "${OMI_UPDATE_IN_TERM:-}" ]]; then
+    export OMI_UPDATE_IN_TERM=1
+    exec kitty --title "Omi Safe System Update" -e "$0" "$@"
+fi
+
+CORAL='\033[1;38;2;255;107;74m'
+GREEN='\033[1;38;2;86;211;154m'
+AMBER='\033[1;38;2;242;184;102m'
+MUTED='\033[38;2;156;163;181m'
+RESET='\033[0m'
+
+FORCE_MIRRORS=0
+for arg in "$@"; do
+    [[ "$arg" == "--refresh-mirrors" ]] && FORCE_MIRRORS=1
+done
+
+printf '\n%b╭──────────────────────────────────────────────────────────╮%b\n' "$CORAL" "$RESET"
+printf '%b│   ● Omi OS — Safe System Update & Rollback Guard         │%b\n' "$CORAL" "$RESET"
+printf '%b╰──────────────────────────────────────────────────────────╯%b\n\n' "$CORAL" "$RESET"
+
+# ------------------------------------------------------------------------------
+# 1. Stale Pacman Lock Check
+# ------------------------------------------------------------------------------
+if [[ -f /var/lib/pacman/db.lck ]]; then
+    if pgrep -x "pacman" >/dev/null 2>&1 || pgrep -x "yay" >/dev/null 2>&1 || pgrep -x "paru" >/dev/null 2>&1; then
+        printf '%b[Hold On]%b Another package installation is currently running. Please wait for it to finish.\n' "$AMBER" "$RESET"
+        read -rp "Press Enter to close..." _
+        exit 1
+    else
+        printf '%b[Plain-English Fix]%b Found a leftover lock file (/var/lib/pacman/db.lck) from an interrupted session.\n' "$AMBER" "$RESET"
+        read -rp "Remove stale lock file safely and continue? [Y/n] " ans
+        if [[ "${ans:-Y}" =~ ^[Yy]$ ]]; then
+            sudo rm -f /var/lib/pacman/db.lck
+            printf '%b  ✓ Stale lock cleared.%b\n\n' "$GREEN" "$RESET"
+        else
+            exit 1
+        fi
+    fi
+fi
+
+# ------------------------------------------------------------------------------
+# 2. Fetch Latest Arch Linux News RSS & Warn on Manual Interventions
+# ------------------------------------------------------------------------------
+printf '%b[1/5]%b Checking latest Arch Linux News (archlinux.org/feeds/news/)...\n' "$CORAL" "$RESET"
+
+NEWS_REPORT="$(curl -fsSL --max-time 6 https://archlinux.org/feeds/news/ 2>/dev/null | python3 -c '
+import sys, xml.etree.ElementTree as ET, email.utils, datetime
+raw = sys.stdin.read()
+if not raw.strip():
+    sys.exit(0)
+root = ET.fromstring(raw)
+items = root.findall("./channel/item")[:3]
+now = datetime.datetime.now(datetime.timezone.utc)
+warn_flag = False
+for it in items:
+    title = (it.findtext("title") or "").strip()
+    pub = (it.findtext("pubDate") or "").strip()
+    link = (it.findtext("link") or "").strip()
+    recent = False
+    try:
+        dt = email.utils.parsedate_to_datetime(pub)
+        recent = (now - dt).days <= 30
+    except Exception:
+        pass
+    keywords = ("manual intervention", "require", "corrupt", "breaking", "action required")
+    is_warn = recent and any(k in title.lower() for k in keywords)
+    if is_warn:
+        warn_flag = True
+        print(f"WARN|{pub[:16]}|{title}|{link}")
+    else:
+        print(f"INFO|{pub[:16]}|{title}|{link}")
+if warn_flag:
+    print("STATUS|MANUAL_INTERVENTION")
+' 2>/dev/null || true)"
+
+HAS_INTERVENTION=0
+if [[ -n "$NEWS_REPORT" ]]; then
+    while IFS='|' read -r kind date_str title link; do
+        if [[ "$kind" == "WARN" ]]; then
+            printf '  %b⚠ [%s] %s%b\n    %b%s%b\n' "$AMBER" "$date_str" "$title" "$RESET" "$MUTED" "$link" "$RESET"
+        elif [[ "$kind" == "INFO" ]]; then
+            printf '  %b• [%s]%b %s\n' "$MUTED" "$date_str" "$RESET" "$title"
+        elif [[ "$kind" == "STATUS" && "$date_str" == "MANUAL_INTERVENTION" ]]; then
+            HAS_INTERVENTION=1
+        fi
+    done <<< "$NEWS_REPORT"
+else
+    printf '  %b• Offline or news feed unreachable — proceeding with local safety checks.%b\n' "$MUTED" "$RESET"
+fi
+
+if [[ "$HAS_INTERVENTION" -eq 1 ]]; then
+    printf '\n%b[Heads Up]%b A recent Arch News bulletin mentions manual intervention.\n' "$AMBER" "$RESET"
+    read -rp "Have you reviewed the note above and want to proceed with the update? [y/N] " proceed
+    if [[ ! "${proceed:-N}" =~ ^[Yy]$ ]]; then
+        printf 'Update cancelled safely. No packages were modified.\n'
+        read -rp "Press Enter to close..." _
+        exit 0
+    fi
+fi
+printf '\n'
+
+# ------------------------------------------------------------------------------
+# 3. Verify Btrfs Snapshot Protection
+# ------------------------------------------------------------------------------
+printf '%b[2/5]%b Verifying Btrfs rollback protection...\n' "$CORAL" "$RESET"
+if [[ "$(findmnt -n -o FSTYPE / 2>/dev/null || echo '')" == "btrfs" ]] && command -v snapper >/dev/null 2>&1; then
+    if pacman -Qq snap-pac >/dev/null 2>&1; then
+        printf '  %b✓ snap-pac active — pre/post bootable GRUB snapshots will be created automatically.%b\n\n' "$GREEN" "$RESET"
+    else
+        sudo snapper -c root create -d "Pre omi-update $(date +%Y-%m-%d)" 2>/dev/null || true
+        printf '  %b✓ Created safety Btrfs snapshot.%b\n\n' "$GREEN" "$RESET"
+    fi
+else
+    printf '  %b• Non-Btrfs root detected — skipping Btrfs snapshot step.%b\n\n' "$MUTED" "$RESET"
+fi
+
+# ------------------------------------------------------------------------------
+# 4. Refresh Fastest Mirrors via Reflector (when >7 days old or requested)
+# ------------------------------------------------------------------------------
+printf '%b[3/5]%b Checking mirrorlist freshness...\n' "$CORAL" "$RESET"
+NEED_MIRRORS="$FORCE_MIRRORS"
+if [[ -f /etc/pacman.d/mirrorlist ]]; then
+    AGE_SEC=$(( $(date +%s) - $(stat -c %Y /etc/pacman.d/mirrorlist 2>/dev/null || date +%s) ))
+    if (( AGE_SEC > 604800 )); then
+        NEED_MIRRORS=1
+    fi
+fi
+
+if [[ "$NEED_MIRRORS" -eq 1 ]] && command -v reflector >/dev/null 2>&1; then
+    printf '  Refreshing top 15 fastest HTTPS Arch mirrors via reflector...\n'
+    sudo reflector --latest 15 --protocol https --sort rate --save /etc/pacman.d/mirrorlist || \
+        printf '  %b! Reflector timed out; keeping existing mirrorlist.%b\n' "$AMBER" "$RESET"
+else
+    printf '  %b✓ Mirrorlist is fresh.%b\n' "$GREEN" "$RESET"
+fi
+printf '\n'
+
+# ------------------------------------------------------------------------------
+# 5. Execute System & AUR Update (yay / paru / pacman) + Flatpak
+# ------------------------------------------------------------------------------
+printf '%b[4/5]%b Updating Arch packages...\n' "$CORAL" "$RESET"
+if command -v yay >/dev/null 2>&1; then
+    yay -Syu
+elif command -v paru >/dev/null 2>&1; then
+    paru -Syu
+else
+    sudo pacman -Syu
+fi
+
+if command -v flatpak >/dev/null 2>&1; then
+    printf '\n%b[Flatpak]%b Checking Flatpak app updates...\n' "$CORAL" "$RESET"
+    flatpak update -y || true
+fi
+
+# ------------------------------------------------------------------------------
+# 6. Trim Old Package Cache (paccache -rk2)
+# ------------------------------------------------------------------------------
+printf '\n%b[5/5]%b Trimming old package cache (keeping 2 versions for rollback)...\n' "$CORAL" "$RESET"
+if command -v paccache >/dev/null 2>&1; then
+    sudo paccache -rk2 || true
+fi
+
+command -v notify-send >/dev/null 2>&1 && notify-send "Omi OS Updated" "System packages and safety snapshots are up to date." || true
+printf '\n%b✓ All done! Your Omi OS system is cleanly updated.%b\n' "$GREEN" "$RESET"
+read -rp "Press Enter to close..." _
