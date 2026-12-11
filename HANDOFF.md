@@ -34,6 +34,16 @@ quickshell -p ~/.config/quickshell/shell.qml
 journalctl -b -p err --no-pager | tail -n 40
 ```
 
+## Visual Vision & Interactive Reference
+Read these images with `read_file` to see the exact target look & feel:
+- `docs/vision/01-target-desktop-mockup.jpg` — Primary desktop aesthetic (obsidian/slate dark glass, coral accents, slim 34px top bar, centered dashboard with radial gauges, bottom dock, obsidian-copper wave wallpaper)
+- `docs/vision/02-target-dolphin-mockup.jpg` — Target Dolphin file manager look
+- `docs/vision/03-demo-desktop-and-dolphin.png` — Live interactive preview showing desktop + Dolphin
+- `docs/vision/04-demo-app-uninstaller.png` — Trashcan click → "Which app would you like to delete?" modal
+- `docs/vision/05-demo-app-store.png` — App Store (`bauh` / Flatpak / AUR) experience
+- `docs/vision/06-demo-dock-reorder.png` — Drag-to-reorder bottom dock icons
+- `preview/` — Full interactive HTML/CSS/JS prototype (`node preview/server.js` → `http://localhost:4173`)
+
 ## Syncing Fixes Back to the Repo
 - Make fixes in `~/.config/` and test live immediately (`hyprctl reload` / restart `quickshell`).
 - To sync fixes back to the Windows repo (only if Windows Fast Startup is OFF), mount `p2` or push/pull via a shared Git repo, and log any new findings at the bottom of this file.
