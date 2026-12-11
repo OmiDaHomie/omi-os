@@ -28,4 +28,5 @@ file_permissions=(
     ["/usr/local/bin/omi-gpu-detect"]="0:0:755"
     ["/usr/local/bin/omi-install"]="0:0:755"
     ["/usr/local/bin/omi-live-session"]="0:0:755"
+    ["/usr/local/bin/omi-sync"]="0:0:755"
 )

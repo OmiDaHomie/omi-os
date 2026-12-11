@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Omi OS — One-Click Sync & Repair (/usr/local/bin/omi-sync)
+# Pulls latest Omi OS UI/config fixes from ~/omi-os (GitHub), updates ~/.config,
+# reloads Hyprland, and restarts Quickshell — zero manual commands required.
+# ==============================================================================
+set -euo pipefail
+
+REPO_DIR="${OMI_REPO_DIR:-$HOME/omi-os}"
+REPO_URL="${OMI_REPO_URL:-https://github.com/OmiDaHomie/omi-os.git}"
+
+notify() {
+    command -v notify-send >/dev/null 2>&1 && notify-send "Omi OS Sync & Repair" "$1" || true
+}
+
+printf '\033[1;38;2;255;107;74m● Omi OS — One-Click Sync & Repair\033[0m\n\n'
+
+if [[ -d "$REPO_DIR/.git" ]]; then
+    echo "[1/4] Pulling latest updates from GitHub ($REPO_DIR)..."
+    git -C "$REPO_DIR" pull --ff-only || {
+        echo "Note: local changes detected; stashing and pulling cleanly..."
+        git -C "$REPO_DIR" stash --include-untracked >/dev/null 2>&1 || true
+        git -C "$REPO_DIR" pull --ff-only
+    }
+else
+    echo "[1/4] Cloning Omi OS repository into $REPO_DIR..."
+    git clone "$REPO_URL" "$REPO_DIR"
+fi
+
+echo "[2/4] Updating Quickshell & Hyprland configs in ~/.config..."
+mkdir -p "$HOME/.config/quickshell" "$HOME/.config/hypr"
+cp -a "$REPO_DIR/dotfiles/quickshell/." "$HOME/.config/quickshell/"
+cp -a "$REPO_DIR/dotfiles/hypr/." "$HOME/.config/hypr/"
+chmod +x "$HOME/.config/hypr/scripts/"*.sh "$HOME/.config/hypr/wallpapers/apply-wallpaper.sh" 2>/dev/null || true
+
+echo "[3/4] Ensuring graphical App Store (Discover + Flathub) is ready..."
+if ! command -v plasma-discover >/dev/null 2>&1; then
+    sudo pacman -S --needed --noconfirm discover packagekit-qt6 flatpak || true
+fi
+if command -v flatpak >/dev/null 2>&1; then
+    flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo 2>/dev/null || true
+fi
+
+echo "[4/4] Reloading Hyprland & restarting Quickshell..."
+hyprctl reload >/dev/null 2>&1 || true
+pkill -x quickshell 2>/dev/null || true
+sleep 0.4
+nohup quickshell -p "$HOME/.config/quickshell/shell.qml" >/tmp/omi-quickshell.log 2>&1 &
+
+notify "Omi OS synced with latest fixes and reloaded cleanly!"
+printf '\n\033[1;38;2;86;211;154m✓ All synced and reloaded!\033[0m\n'

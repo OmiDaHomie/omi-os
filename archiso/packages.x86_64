@@ -51,6 +51,8 @@ power-profiles-daemon
 cups
 system-config-printer
 flatpak
+discover
+packagekit-qt6
 
 # --- Networking, Audio (PipeWire) & Bluetooth ---
 networkmanager

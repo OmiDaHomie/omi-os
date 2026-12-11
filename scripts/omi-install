@@ -186,7 +186,7 @@ pacstrap -K /mnt \
     grub os-prober efibootmgr dosfstools ntfs-3g exfatprogs sudo zsh zsh-completions \
     networkmanager nm-connection-editor network-manager-applet wpa_supplicant \
     bluez bluez-utils blueman pipewire pipewire-alsa pipewire-pulse wireplumber pavucontrol \
-    playerctl brightnessctl power-profiles-daemon cups flatpak pciutils \
+    playerctl brightnessctl power-profiles-daemon cups flatpak discover packagekit-qt6 pciutils \
     mesa vulkan-radeon vulkan-intel vulkan-icd-loader libva-mesa-driver intel-media-driver \
     greetd greetd-tuigreet hyprland hyprlock hyprsunset quickshell swaync libnotify \
     hyprpolkitagent xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
@@ -238,6 +238,9 @@ fi
 
 # Enable desktop services
 systemctl enable NetworkManager bluetooth cups power-profiles-daemon greetd grub-btrfsd
+
+# Pre-configure Flathub so the graphical App Store (Discover) has Steam, Discord, Spotify, etc. out of the box
+flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo || true
 
 # Clean GRUB branding, last-booted OS memory & dual-boot os-prober
 set_grub_opt() {

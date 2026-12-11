@@ -271,7 +271,12 @@ Singleton {
 
     function openSoftwareStore() {
         closeAllPopups();
-        runShell("bauh || kitty --title 'Omi App Installer' -e sh -c 'yay || sudo pacman -Syu'");
+        runShell("plasma-discover || bauh || kitty --title 'Omi App Installer' -e sh -c 'sudo pacman -S --needed discover flatpak && plasma-discover'");
+    }
+
+    function syncOmiOs() {
+        closeAllPopups();
+        Quickshell.execDetached(["kitty", "--title", "Omi OS — Sync & Repair", "-e", "sh", "-c", "omi-sync || bash ~/omi-os/scripts/omi-sync; echo ''; read -p 'Press Enter to close...' _"]);
     }
 
     function takeAnnotatedScreenshot() {

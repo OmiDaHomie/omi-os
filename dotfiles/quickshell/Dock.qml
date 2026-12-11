@@ -27,7 +27,7 @@ PanelWindow {
         { title: "Terminal",     kind: "terminal", matchKey: "kitty",   cmd: "kitty" },
         { title: "Files (Dolphin)", kind: "folder",   matchKey: "dolphin", cmd: "dolphin" },
         { title: "Firefox",         kind: "compass",  matchKey: "firefox", cmd: "firefox" },
-        { title: "App Store",       kind: "store",    matchKey: "bauh",    action: "store" },
+        { title: "App Store",       kind: "store",    matchKey: "discover", action: "store" },
         { title: "Dashboard",       kind: "sliders",  matchKey: "",        action: "controlcenter" },
         { title: "Uninstall App",   kind: "trash",    matchKey: "",        dividerBefore: true, action: "uninstall" }
     ]

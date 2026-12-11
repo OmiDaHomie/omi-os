@@ -5,7 +5,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // ============================================================================
-// Omi OS â€” Centered Dropdown Control Center & Safety Hub (ControlCenter.qml)
+// Omi OS Ã¢â‚¬â€ Centered Dropdown Control Center & Safety Hub (ControlCenter.qml)
 // Features:
 //   - Live /sys/class/hwmon & /proc/meminfo Circular Radial Telemetry Gauges
 //   - Live Floating vs. Auto-Tiling Default Mode Toggle (reloads via hyprctl)
@@ -126,14 +126,14 @@ PanelWindow {
                         Rectangle {
                             width: 22; height: 22; radius: 6
                             color: Qt.rgba(1, 1, 1, 0.05)
-                            Text { anchors.centerIn: parent; text: dashWin.collapsed ? "âŒ„" : "â€”"; font.pixelSize: 11; color: Theme.textSecondary }
+                            Text { anchors.centerIn: parent; text: dashWin.collapsed ? "Ã¢Å’â€ž" : "Ã¢â‚¬â€"; font.pixelSize: 11; color: Theme.textSecondary }
                             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: dashWin.collapsed = !dashWin.collapsed }
                         }
 
                         Rectangle {
                             width: 22; height: 22; radius: 6
                             color: closeDashMouse.containsMouse ? "#E05C5C" : Qt.rgba(1, 1, 1, 0.05)
-                            Text { anchors.centerIn: parent; text: "âœ•"; font.pixelSize: 11; color: closeDashMouse.containsMouse ? "#FFFFFF" : Theme.textSecondary }
+                            Text { anchors.centerIn: parent; text: "Ã¢Å“â€¢"; font.pixelSize: 11; color: closeDashMouse.containsMouse ? "#FFFFFF" : Theme.textSecondary }
                             MouseArea { id: closeDashMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: ShellState.closeAllPopups() }
                         }
                     }
@@ -155,11 +155,11 @@ PanelWindow {
 
                     Repeater {
                         model: [
-                            { label: "Wi-Fi",         icon: "ó°¤¨", active: ShellState.wifiEnabled,               act: "wifi"  },
-                            { label: "Bluetooth",     icon: "ó°‚¯", active: ShellState.bluetoothEnabled,          act: "bt"    },
-                            { label: "Night Light",   icon: "ó°–”", active: dashWin.nightLightOn,                 act: "night" },
+                            { label: "Wi-Fi",         icon: "Ã³Â°Â¤Â¨", active: ShellState.wifiEnabled,               act: "wifi"  },
+                            { label: "Bluetooth",     icon: "Ã³Â°â€šÂ¯", active: ShellState.bluetoothEnabled,          act: "bt"    },
+                            { label: "Night Light",   icon: "Ã³Â°â€“â€", active: dashWin.nightLightOn,                 act: "night" },
                             { label: ShellState.desktopMode === "floating" ? "Floating Mode" : "Auto-Tile",
-                              icon: "ó°–²", active: ShellState.desktopMode === "floating", act: "float" }
+                              icon: "Ã³Â°â€“Â²", active: ShellState.desktopMode === "floating", act: "float" }
                         ]
 
                         Rectangle {
@@ -211,7 +211,7 @@ PanelWindow {
 
                         RowLayout {
                             anchors { fill: parent; leftMargin: 12; rightMargin: 12 }; spacing: 10
-                            Text { text: "ó°•¾"; font.family: Theme.monoFont; font.pixelSize: 14; color: Theme.textSecondary }
+                            Text { text: "Ã³Â°â€¢Â¾"; font.family: Theme.monoFont; font.pixelSize: 14; color: Theme.textSecondary }
                             Item {
                                 Layout.fillWidth: true; implicitHeight: 16
                                 Rectangle {
@@ -236,7 +236,7 @@ PanelWindow {
 
                         RowLayout {
                             anchors { fill: parent; leftMargin: 12; rightMargin: 12 }; spacing: 10
-                            Text { text: "ó°ƒ "; font.family: Theme.monoFont; font.pixelSize: 14; color: Theme.textSecondary }
+                            Text { text: "Ã³Â°Æ’Â "; font.family: Theme.monoFont; font.pixelSize: 14; color: Theme.textSecondary }
                             Item {
                                 Layout.fillWidth: true; implicitHeight: 16
                                 Rectangle {
@@ -266,8 +266,8 @@ PanelWindow {
 
                     Repeater {
                         model: [
-                            { val: ShellState.gpuTempC + "Â°C",       sub: "GPU temp", foot: ShellState.gpuUsagePercent + "% Usage",     ratio: Math.min(0.95, Math.max(0.18, ShellState.gpuTempC / 95.0)) },
-                            { val: ShellState.cpuTempC + "Â°C",       sub: "CPU temp", foot: ShellState.cpuPercent + "% Usage",          ratio: Math.min(0.95, Math.max(0.20, ShellState.cpuTempC / 95.0)) },
+                            { val: ShellState.gpuTempC + "Ã‚Â°C",       sub: "GPU temp", foot: ShellState.gpuUsagePercent + "% Usage",     ratio: Math.min(0.95, Math.max(0.18, ShellState.gpuTempC / 95.0)) },
+                            { val: ShellState.cpuTempC + "Ã‚Â°C",       sub: "CPU temp", foot: ShellState.cpuPercent + "% Usage",          ratio: Math.min(0.95, Math.max(0.20, ShellState.cpuTempC / 95.0)) },
                             { val: ShellState.ramUsedGiB + " GiB",   sub: "Memory",   foot: "of " + ShellState.ramTotalGiB + " GiB RAM",ratio: Math.min(0.95, Math.max(0.10, ShellState.ramPercent / 100.0)) }
                         ]
 
@@ -364,10 +364,10 @@ PanelWindow {
 
                     Repeater {
                         model: [
-                            { icon: "ó°š°", title: "Safe System Update",    sub: "Checks Arch News + Btrfs guard", act: "update"   },
-                            { icon: "ó°¯", title: "Create Manual Snapshot",sub: "Add GRUB Btrfs recovery point",   act: "snapshot" },
-                            { icon: "ó°¦›", title: "Reset Desktop Config",  sub: "Backup & restore pristine UI",    act: "reset"    },
-                            { icon: "ó°¹", title: "Display Arrangement",   sub: "Configure monitors (nwg-displays)",act: "displays"}
+                            { icon: "Ã³Â°Å¡Â°", title: "Safe System Update",    sub: "Checks Arch News + Btrfs guard", act: "update"   },
+                            { icon: "Ã³Â°ÂÂ¯", title: "Create Manual Snapshot",sub: "Add GRUB Btrfs recovery point",   act: "snapshot" },
+                            { icon: "Ã³Â°Â¦â€º", title: "Reset Desktop Config",  sub: "Backup & restore pristine UI",    act: "reset"    },
+                            { icon: "Ã³Â°ÂÂ¹", title: "Display Arrangement",   sub: "Configure monitors (nwg-displays)",act: "displays"}
                         ]
 
                         Rectangle {
@@ -423,7 +423,7 @@ PanelWindow {
                         Layout.fillWidth: true; implicitHeight: 34; radius: 8
                         color: Qt.rgba(37 / 255, 42 / 255, 52 / 255, 0.85)
                         border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.09)
-                        Text { anchors.centerIn: parent; text: "ó°–  Open App Store (bauh)"; font.family: Theme.fontFamily; font.pixelSize: 12; color: Theme.textPrimary }
+                        Text { anchors.centerIn: parent; text: "App Store (Discover)"; font.family: Theme.fontFamily; font.pixelSize: 12; color: Theme.textPrimary }
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: ShellState.openSoftwareStore() }
                     }
 
@@ -431,8 +431,8 @@ PanelWindow {
                         Layout.fillWidth: true; implicitHeight: 34; radius: 8
                         color: Qt.rgba(37 / 255, 42 / 255, 52 / 255, 0.85)
                         border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.09)
-                        Text { anchors.centerIn: parent; text: "â˜…  Re-open Welcome Wizard"; font.family: Theme.fontFamily; font.pixelSize: 12; color: Theme.textPrimary }
-                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: ShellState.openWelcomeWizard() }
+                        Text { anchors.centerIn: parent; text: "Sync & Repair Omi OS"; font.family: Theme.fontFamily; font.pixelSize: 12; color: Theme.textPrimary }
+                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: ShellState.syncOmiOs() }
                     }
                 }
             }
@@ -506,7 +506,7 @@ PanelWindow {
                     anchors { fill: parent; leftMargin: 12; rightMargin: 12 }
                     spacing: 8
 
-                    Text { text: "ó°Ž†"; font.family: Theme.monoFont; font.pixelSize: 13; color: Theme.accent }
+                    Text { text: "Ã³Â°Å½â€ "; font.family: Theme.monoFont; font.pixelSize: 13; color: Theme.accent }
                     Text { text: "Now Playing:"; font.family: Theme.fontFamily; font.pixelSize: 12; color: Theme.textSecondary }
                     Text {
                         Layout.fillWidth: true; elide: Text.ElideRight
@@ -515,15 +515,15 @@ PanelWindow {
                     }
 
                     Text {
-                        text: "ó°Š"; font.family: Theme.monoFont; font.pixelSize: 14; color: "#D7DCE8"
+                        text: "Ã³Â°ÂÅ "; font.family: Theme.monoFont; font.pixelSize: 14; color: "#D7DCE8"
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: dashWin.player ? dashWin.player.play() : ShellState.runShell("playerctl play") }
                     }
                     Text {
-                        text: "ó°¤"; font.family: Theme.monoFont; font.pixelSize: 14; color: "#D7DCE8"
+                        text: "Ã³Â°ÂÂ¤"; font.family: Theme.monoFont; font.pixelSize: 14; color: "#D7DCE8"
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: dashWin.player ? dashWin.player.pause() : ShellState.runShell("playerctl pause") }
                     }
                     Text {
-                        text: "ó°’­"; font.family: Theme.monoFont; font.pixelSize: 14; color: "#D7DCE8"
+                        text: "Ã³Â°â€™Â­"; font.family: Theme.monoFont; font.pixelSize: 14; color: "#D7DCE8"
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: dashWin.player ? dashWin.player.next() : ShellState.runShell("playerctl next") }
                     }
                 }

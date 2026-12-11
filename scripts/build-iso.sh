@@ -49,7 +49,7 @@ SKEL_CFG="$STAGE_PROFILE/airootfs/etc/skel/.config"
 USR_BIN="$STAGE_PROFILE/airootfs/usr/local/bin"
 mkdir -p "$SKEL_CFG" "$USR_BIN"
 cp -a "$REPO_ROOT/dotfiles"/. "$SKEL_CFG"/
-cp -a "$REPO_ROOT/scripts/omi-update" "$REPO_ROOT/scripts/omi-reset-ui" "$REPO_ROOT/scripts/omi-gpu-detect" "$REPO_ROOT/scripts/omi-install" "$REPO_ROOT/scripts/omi-live-session" "$USR_BIN"/
+cp -a "$REPO_ROOT/scripts/omi-update" "$REPO_ROOT/scripts/omi-reset-ui" "$REPO_ROOT/scripts/omi-gpu-detect" "$REPO_ROOT/scripts/omi-install" "$REPO_ROOT/scripts/omi-live-session" "$REPO_ROOT/scripts/omi-sync" "$USR_BIN"/
 
 cat << 'ZSHRC_EOF' > "$STAGE_PROFILE/airootfs/etc/skel/.zshrc"
 export PATH="$HOME/.local/bin:/usr/local/bin:$PATH"
@@ -64,6 +64,7 @@ chmod +x \
     "$USR_BIN/omi-gpu-detect" \
     "$USR_BIN/omi-install" \
     "$USR_BIN/omi-live-session" \
+    "$USR_BIN/omi-sync" \
     "$SKEL_CFG/hypr/scripts/"*.sh \
     "$SKEL_CFG/hypr/wallpapers/apply-wallpaper.sh" \
     "$SKEL_CFG/kitty/omi-greeting.sh"

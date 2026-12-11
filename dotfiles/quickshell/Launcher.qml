@@ -44,6 +44,7 @@ PanelWindow {
         { name: "Software Store (Install Apps)",  comment: "Browse & install Arch, AUR, and Flatpak apps visually (bauh)",       keywords: "store apps install software bauh flatpak",  glyph: "ó°–", badge: "App",    act: "store" },
         { name: "Switch Floating / Tiling Mode",  comment: "Toggle Hybrid Floating Mode <-> Hyprland Auto-Tiling",               keywords: "floating tiling mode hybrid windows layout",glyph: "ó°–²", badge: "Mode",   act: "mode" },
         { name: "Clipboard History",              comment: "Browse & restore recent copied items (Super + V)",                   keywords: "clipboard copy paste history cliphist",     glyph: "ó°…", badge: "Action", act: "clipboard" },
+        { name: "Sync & Repair Omi OS",           comment: "1-click pull latest Omi OS fixes from GitHub & reload UI",           keywords: "sync repair fix update omi github reload",             glyph: "↻", badge: "System", act: "sync" },
         { name: "First-Boot Welcome Wizard",      comment: "Re-open guided setup, starter app bundles & 30-sec tour",            keywords: "welcome wizard onboarding setup tour",      glyph: "Auto", badge: "Guide", act: "welcome" },
         { name: "Keybind & Mouse Cheat Sheet",    comment: "View Omi OS shortcuts at a glance (Super + ?)",                      keywords: "cheat sheet keybinds shortcuts help",       glyph: "?",  badge: "Guide",  act: "cheatsheet" }
     ]
@@ -159,6 +160,7 @@ PanelWindow {
         else if (it.act === "snapshot") ShellState.createManualSnapshot();
         else if (it.act === "displays") ShellState.openDisplayArrangement();
         else if (it.act === "store") ShellState.openSoftwareStore();
+        else if (it.act === "sync") ShellState.syncOmiOs();
         else if (it.act === "mode") ShellState.toggleDesktopMode();
         else if (it.act === "clipboard") ShellState.toggleClipboard();
         else if (it.act === "welcome") ShellState.openWelcomeWizard();
