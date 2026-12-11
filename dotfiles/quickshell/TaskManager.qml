@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // ============================================================================
-// Omi OS â€” Visual Task Manager (TaskManager.qml)
+// Omi OS — Visual Task Manager (TaskManager.qml)
 // Triggered via: Ctrl + Shift + Esc, Desktop Right-Click Menu, or System Vitals
 // ============================================================================
 PanelWindow {
@@ -65,7 +65,7 @@ PanelWindow {
                     border.width: 1; border.color: Theme.borderAccent
                     Text {
                         anchors.centerIn: parent
-                        text: "ó°ˆŠ"
+                        text: "󰈊"
                         font.family: Theme.monoFont
                         font.pixelSize: 17
                         color: Theme.accentBright
@@ -83,7 +83,7 @@ PanelWindow {
                         color: Theme.textPrimary
                     }
                     Text {
-                        text: "Live CPU & Memory telemetry Â· Ctrl + Shift + Esc"
+                        text: "Live CPU & Memory telemetry · Ctrl + Shift + Esc"
                         font.family: Theme.fontFamily
                         font.pixelSize: 12
                         color: Theme.textSecondary
@@ -94,7 +94,7 @@ PanelWindow {
                     width: 28; height: 28; radius: 8
                     color: closeTmMouse.containsMouse ? Theme.pillHover : Theme.pillSurface
                     border.width: 1; border.color: Theme.borderGlass
-                    Text { anchors.centerIn: parent; text: "âœ•"; font.pixelSize: 12; color: Theme.textSecondary }
+                    Text { anchors.centerIn: parent; text: "✕"; font.pixelSize: 12; color: Theme.textSecondary }
                     MouseArea {
                         id: closeTmMouse
                         anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor

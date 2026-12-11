@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // ============================================================================
-// Omi OS â€” Point-and-Click App Uninstaller Modal (AppUninstaller.qml)
+// Omi OS — Point-and-Click App Uninstaller Modal (AppUninstaller.qml)
 // Triggered by clicking the Trashcan icon on the Bottom Dock.
 // Resolves the owning Arch package via `pacman -Qoq` and confirms safely in Kitty.
 // ============================================================================
@@ -78,7 +78,7 @@ PanelWindow {
                 }
                 Rectangle {
                     width: 26; height: 26; radius: 7; color: Theme.pillSurface
-                    Text { anchors.centerIn: parent; text: "âœ•"; font.pixelSize: 11; color: Theme.textSecondary }
+                    Text { anchors.centerIn: parent; text: "✕"; font.pixelSize: 11; color: Theme.textSecondary }
                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: ShellState.closeAllPopups() }
                 }
             }
@@ -97,7 +97,7 @@ PanelWindow {
                 Text {
                     visible: searchBox.text.length === 0
                     anchors { verticalCenter: parent.verticalCenter; left: parent.left; leftMargin: 12 }
-                    text: "Search installed apps to uninstallâ€¦"
+                    text: "Search installed apps to uninstall…"
                     font.family: Theme.fontFamily; font.pixelSize: 12; color: Theme.textMuted
                 }
             }
@@ -158,7 +158,7 @@ PanelWindow {
             RowLayout {
                 Layout.fillWidth: true
                 Text {
-                    text: "Open Deleted Files (Dolphin Trash) â€º"
+                    text: "Open Deleted Files (Dolphin Trash) ›"
                     font.family: Theme.fontFamily; font.pixelSize: 12; color: Theme.accentBright
                     MouseArea {
                         anchors.fill: parent; cursorShape: Qt.PointingHandCursor

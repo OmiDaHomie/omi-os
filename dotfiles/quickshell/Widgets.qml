@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // ============================================================================
-// Omi OS â€” Bottom-Right Compact Desktop Widgets (Widgets.qml)
+// Omi OS — Bottom-Right Compact Desktop Widgets (Widgets.qml)
 // Matches the Omi OS reference design:
 //   - Top Row: Dual Coral Waveform Sparkline Card + Mini Monthly Calendar Square
 //   - Bottom : Compact "Omi OS Shortcuts (Super Key)" 2-Column Reference Card

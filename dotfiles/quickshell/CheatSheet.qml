@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // ============================================================================
-// Omi OS â€” Windows-Familiar Keybind & Mouse Guide (CheatSheet.qml)
+// Omi OS — Windows-Familiar Keybind & Mouse Guide (CheatSheet.qml)
 // Triggered via: Win + ? (or Win + /), Desktop Right-Click, or Top Bar [ ? ]
 // ============================================================================
 PanelWindow {
@@ -29,18 +29,18 @@ PanelWindow {
     readonly property var sections: [
         {
             title: "Mouse & Trackpad (Just Like Windows)",
-            icon: "ó°½",
+            icon: "󰍽",
             items: [
                 { keys: "Right-Click Desktop",      action: "Personalize, Hyprland Studio & Quick Menu" },
                 { keys: "Drag Any Border / Corner", action: "Resize tiled or floating window" },
                 { keys: "Win + Left / Right Drag",  action: "Move or resize window from anywhere" },
-                { keys: "Click Dock App Icon",      action: "Launch â†’ Focus â†’ Minimize â†’ Restore" },
+                { keys: "Click Dock App Icon",      action: "Launch → Focus → Minimize → Restore" },
                 { keys: "3-Finger Trackpad Swipe",  action: "Glide horizontally between workspaces" }
             ]
         },
         {
             title: "Windows Muscle-Memory Shortcuts",
-            icon: "ó°€»",
+            icon: "󰀻",
             items: [
                 { keys: "Win (Tap) / Alt + Space",  action: "Start Menu & App Search" },
                 { keys: "Win + E",                  action: "Open File Explorer (Thunar)" },
@@ -51,23 +51,23 @@ PanelWindow {
         },
         {
             title: "Window Control & Desktop Modes",
-            icon: "ó°–¯",
+            icon: "󰖯",
             items: [
                 { keys: "Alt + F4  /  Win + Q",     action: "Close active window" },
                 { keys: "Win + M  /  Win + F",      action: "Minimize to Dock  /  Maximize" },
                 { keys: "Win + Space",              action: "Float or Tile active window" },
-                { keys: "Win + Shift + Space",      action: "Switch Auto-Tile â†” Windows Floating Mode" },
+                { keys: "Win + Shift + Space",      action: "Switch Auto-Tile ↔ Windows Floating Mode" },
                 { keys: "Alt + Tab  /  Win + Tab",  action: "Visual Window Switcher" }
             ]
         },
         {
             title: "Hyprland Power & Workspaces",
-            icon: "ó°¹",
+            icon: "󰍹",
             items: [
                 { keys: "Win + I  /  Win + A",      action: "Quick Settings & Hyprland Studio" },
                 { keys: "Win + Enter",              action: "Open Kitty Acrylic Terminal" },
                 { keys: "Win + Shift + Arrows",     action: "Aero-Snap floating or move tiled window" },
-                { keys: "Win + 1 .. 4",             action: "Switch Workspaces 1â€“4" },
+                { keys: "Win + 1 .. 4",             action: "Switch Workspaces 1–4" },
                 { keys: "Win + Shift + S",          action: "Snipping Tool (Screenshot to Clipboard)" }
             ]
         }
@@ -118,12 +118,12 @@ PanelWindow {
                     spacing: 2
 
                     Text {
-                        text: "Omi OS â€” Windows Ease + Hyprland Power"
+                        text: "Omi OS — Windows Ease + Hyprland Power"
                         font.family: Theme.fontFamily; font.pixelSize: 17; font.weight: Font.Bold
                         color: Theme.textPrimary
                     }
                     Text {
-                        text: "Every Windows shortcut you already know works hereâ€”plus live Hyprland Studio customization."
+                        text: "Every Windows shortcut you already know works here—plus live Hyprland Studio customization."
                         font.family: Theme.fontFamily; font.pixelSize: 12
                         color: Theme.textSecondary
                     }

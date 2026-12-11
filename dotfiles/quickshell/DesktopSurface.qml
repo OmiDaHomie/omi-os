@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // ============================================================================
-// Omi OS â€” Windows-Familiar Desktop Right-Click Surface (DesktopSurface.qml)
+// Omi OS — Windows-Familiar Desktop Right-Click Surface (DesktopSurface.qml)
 // Right-click anywhere on empty desktop wallpaper to access:
 //   - Toggle Classic Windows Floating Mode <-> Hyprland Auto-Tile Mode
 //   - Personalize (Dark/Light & Wallpaper)
@@ -91,7 +91,7 @@ Scope {
 
             readonly property var entries: [
                 {
-                    icon: ShellState.desktopMode === "floating" ? "ó°–²" : "ó°–¯",
+                    icon: ShellState.desktopMode === "floating" ? "󰖲" : "󰖯",
                     label: ShellState.desktopMode === "floating"
                            ? "Switch to Auto-Tile Mode"
                            : "Switch to Windows Floating Mode",
@@ -99,39 +99,39 @@ Scope {
                     action: "mode"
                 },
                 {
-                    icon: "ó°”Ž",
+                    icon: "󰔎",
                     label: "Personalize Theme & Wallpaper",
                     tag: "",
                     action: "personalize"
                 },
                 {
-                    icon: "ó°’“",
+                    icon: "󰒓",
                     label: "Hyprland Studio (Gaps & Blur)",
                     tag: "Live",
                     action: "studio",
                     dividerAfter: true
                 },
                 {
-                    icon: "ó°†",
+                    icon: "󰆍",
                     label: "Open Terminal Here",
-                    tag: "Win+â†µ",
+                    tag: "Win+↵",
                     cmd: "kitty"
                 },
                 {
-                    icon: "ó°‰‹",
+                    icon: "󰉋",
                     label: "Open Dolphin Files",
                     tag: "Win+E",
                     cmd: "dolphin",
                     dividerAfter: true
                 },
                 {
-                    icon: "ó°ˆŠ",
+                    icon: "󰈊",
                     label: "Task Manager",
-                    tag: "Ctrl+â‡§+Esc",
+                    tag: "Ctrl+⇧+Esc",
                     action: "taskmgr"
                 },
                 {
-                    icon: "ó°˜¥",
+                    icon: "󰘥",
                     label: "Shortcuts & Mouse Guide",
                     tag: "Win+?",
                     action: "cheatsheet"

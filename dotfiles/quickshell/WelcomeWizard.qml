@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // ============================================================================
-// Omi OS â€” First-Boot Guided Welcome Wizard (WelcomeWizard.qml)
+// Omi OS — First-Boot Guided Welcome Wizard (WelcomeWizard.qml)
 // Launches automatically when ~/.config/omi-os/.welcomed does not exist yet:
 //   Step 1: Style & Window Mode (Hybrid Floating Default vs Auto-Tiling + Accent)
 //   Step 2: Quick App Bundles (Firefox/Zen, Discord, Steam + Proton, VS Code, LibreOffice)
@@ -76,14 +76,14 @@ PanelWindow {
                     Layout.fillWidth: true
                     spacing: 2
                     Text {
-                        text: wizardWin.step === 0 ? "Welcome to Omi OS â€” Choose Your Workflow"
+                        text: wizardWin.step === 0 ? "Welcome to Omi OS — Choose Your Workflow"
                             : (wizardWin.step === 1 ? "Quick Starter App Bundles"
                                                     : "30-Second Interactive Tour")
                         font.family: Theme.fontFamily; font.pixelSize: 17; font.weight: Font.Bold
                         color: Theme.textPrimary
                     }
                     Text {
-                        text: "Step " + (wizardWin.step + 1) + " of 3 Â· Beginner-First Arch Linux + Hyprland"
+                        text: "Step " + (wizardWin.step + 1) + " of 3 · Beginner-First Arch Linux + Hyprland"
                         font.family: Theme.fontFamily; font.pixelSize: 12
                         color: Theme.textSecondary
                     }
@@ -138,7 +138,7 @@ PanelWindow {
                             Text {
                                 Layout.fillWidth: true
                                 wrapMode: Text.WordWrap
-                                text: "Familiar Windows & macOS feel: drag any border to resize, magnetic edge snapping, and minimize to Dockâ€”tile only when you want."
+                                text: "Familiar Windows & macOS feel: drag any border to resize, magnetic edge snapping, and minimize to Dock—tile only when you want."
                                 font.family: Theme.fontFamily; font.pixelSize: 12; color: Theme.textSecondary
                             }
                         }
@@ -257,7 +257,7 @@ PanelWindow {
                                 border.width: 1; border.color: bundleRow.isChecked ? Theme.accentBright : Qt.rgba(1, 1, 1, 0.22)
                                 Text {
                                     visible: bundleRow.isChecked
-                                    anchors.centerIn: parent; text: "âœ“"; font.pixelSize: 12; font.weight: Font.Bold; color: "#FFFFFF"
+                                    anchors.centerIn: parent; text: "✓"; font.pixelSize: 12; font.weight: Font.Bold; color: "#FFFFFF"
                                 }
                             }
 
@@ -292,21 +292,21 @@ PanelWindow {
                 Repeater {
                     model: [
                         {
-                            badge: "1 Â· Top Bar",
+                            badge: "1 · Top Bar",
                             title: "Workspaces [1..4], Clock & Quick Volume",
-                            desc: "Click [1]â€“[4] (or 3-finger swipe) to switch workspaces. Click the centered Clock anytime to open your Dashboard.",
+                            desc: "Click [1]–[4] (or 3-finger swipe) to switch workspaces. Click the centered Clock anytime to open your Dashboard.",
                             btn: "Preview Dashboard",
                             act: "dash"
                         },
                         {
-                            badge: "2 Â· Never Stuck",
+                            badge: "2 · Never Stuck",
                             title: "? Keybind & Mouse Cheat Sheet (Super + ?)",
                             desc: "Click the [?] button in the top-right corner or press Super + ? whenever you want a quick shortcut reminder.",
                             btn: "Preview Cheat Sheet",
                             act: "cheat"
                         },
                         {
-                            badge: "3 Â· Zero-Panic Safety",
+                            badge: "3 · Zero-Panic Safety",
                             title: "Automatic Btrfs Rollbacks & 1-Click UI Reset",
                             desc: "Every update saves a bootable GRUB snapshot. Use Control Center -> Safety anytime for Safe Updates or 1-Click Config Reset.",
                             btn: "Open Safety Tab",
@@ -329,7 +329,7 @@ PanelWindow {
 
                             ColumnLayout {
                                 Layout.fillWidth: true; spacing: 3
-                                Text { text: tourCard.modelData.badge + "  â€”  " + tourCard.modelData.title; font.family: Theme.fontFamily; font.pixelSize: 12; font.weight: Font.Bold; color: Theme.accentBright }
+                                Text { text: tourCard.modelData.badge + "  —  " + tourCard.modelData.title; font.family: Theme.fontFamily; font.pixelSize: 12; font.weight: Font.Bold; color: Theme.accentBright }
                                 Text { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: tourCard.modelData.desc; font.family: Theme.fontFamily; font.pixelSize: 12; color: Theme.textSecondary }
                             }
 
@@ -365,7 +365,7 @@ PanelWindow {
                     border.width: 1; border.color: Theme.borderGlass
                     Text {
                         anchors.centerIn: parent
-                        text: wizardWin.step === 0 ? "Skip Setup" : "â† Back"
+                        text: wizardWin.step === 0 ? "Skip Setup" : "← Back"
                         font.family: Theme.fontFamily; font.pixelSize: 12; color: Theme.textSecondary
                     }
                     MouseArea {
@@ -386,7 +386,7 @@ PanelWindow {
                     border.width: 1; border.color: Theme.accentBright
                     Text {
                         anchors.centerIn: parent
-                        text: wizardWin.step === 2 ? "Finish & Launch Omi âœ“" : "Continue â†’"
+                        text: wizardWin.step === 2 ? "Finish & Launch Omi ✓" : "Continue →"
                         font.family: Theme.fontFamily; font.pixelSize: 12; font.weight: Font.Bold; color: "#FFFFFF"
                     }
                     MouseArea {

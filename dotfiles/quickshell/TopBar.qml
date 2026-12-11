@@ -6,7 +6,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // ============================================================================
-// Omi OS â€” Slim Full-Width Top Bar (TopBar.qml)
+// Omi OS — Slim Full-Width Top Bar (TopBar.qml)
 // Layout:
 //   Left   : Hexagonal Coral Ring + "Omi OS" | [1] [2] [3] [4] | active window title
 //   Center : "Mon Oct 12, 10:24 AM" (toggles centered Dashboard)
@@ -230,7 +230,7 @@ Scope {
 
         // Wi-Fi
         Text {
-            text: ShellState.wifiEnabled ? "ó°¤¨" : "ó°¤­"
+            text: ShellState.wifiEnabled ? "󰤨" : "󰤭"
             font.family: Theme.monoFont; font.pixelSize: 14
             color: ShellState.wifiEnabled ? "#CFD5E2" : Theme.textMuted
             MouseArea {
@@ -241,7 +241,7 @@ Scope {
 
         // Bluetooth
         Text {
-            text: ShellState.bluetoothEnabled ? "ó°‚¯" : "ó°‚²"
+            text: ShellState.bluetoothEnabled ? "󰂯" : "󰂲"
             font.family: Theme.monoFont; font.pixelSize: 14
             color: ShellState.bluetoothEnabled ? "#CFD5E2" : Theme.textMuted
             MouseArea {
@@ -254,7 +254,7 @@ Scope {
         RowLayout {
             spacing: 7
             Text {
-                text: ShellState.volumeMuted ? "ó°Ÿ" : "ó°•¾"
+                text: ShellState.volumeMuted ? "󰝟" : "󰕾"
                 font.family: Theme.monoFont; font.pixelSize: 14
                 color: "#CFD5E2"
                 MouseArea {
@@ -293,7 +293,7 @@ Scope {
         // Live Battery Indicator (hidden automatically on desktop PCs without a battery)
         Text {
             visible: ShellState.hasBattery
-            text: "ó°¹ " + ShellState.batteryPercent + "%"
+            text: "󰁹 " + ShellState.batteryPercent + "%"
             font.family: Theme.fontFamily
             font.pixelSize: 12
             color: "#CFD5E2"
@@ -301,7 +301,7 @@ Scope {
 
         // Notification / Dashboard Bell
         Text {
-            text: "ó°‚š"
+            text: "󰂚"
             font.family: Theme.monoFont; font.pixelSize: 14
             color: "#CFD5E2"
             MouseArea {
@@ -312,7 +312,7 @@ Scope {
 
         // Power Icon
         Text {
-            text: "â»"
+            text: "⏻"
             font.family: Theme.fontFamily; font.pixelSize: 13
             color: "#CFD5E2"
             MouseArea {
@@ -343,7 +343,7 @@ Scope {
     }
     }
 
-    // Power Menu Popup (restored so clicking â» in TopBar works cleanly)
+    // Power Menu Popup (restored so clicking ⏻ in TopBar works cleanly)
     PanelWindow {
         id: powerPopup
         visible: ShellState.powerMenuOpen

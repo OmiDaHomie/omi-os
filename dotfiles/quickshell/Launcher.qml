@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // ============================================================================
-// Omi OS â€” Action-Searchable Spotlight Launcher (Launcher.qml)
+// Omi OS — Action-Searchable Spotlight Launcher (Launcher.qml)
 // Fuzzy-searches BOTH installed Freedesktop .desktop applications AND built-in
 // Omi OS system actions ("screenshot", "record screen", "update system",
 // "reset layout", "display settings", "bluetooth", "snapshot", etc.).
@@ -33,27 +33,27 @@ PanelWindow {
 
     // Built-in Action-Searchable System Commands
     readonly property var systemActions: [
-        { name: "Safe System Update",             comment: "Check Arch News RSS, snapshot Btrfs & update packages (omi-update)", keywords: "update system upgrade pacman yay arch news", glyph: "ó°š°", badge: "Safety", act: "update" },
-        { name: "Take Annotated Screenshot",      comment: "Capture region & draw/annotate in Satty (Super + Shift + S)",        keywords: "screenshot snip capture print satty image", glyph: "ó°„€", badge: "Action", act: "screenshot" },
-        { name: "Record Screen (Start / Stop)",   comment: "Capture MP4 screen recording to ~/Videos (wf-recorder)",             keywords: "record screen video capture wf-recorder",   glyph: "ó°•§", badge: "Action", act: "record" },
-        { name: "Reset Desktop Layout & Config",  comment: "Back up ~/.config and restore pristine Omi OS defaults",             keywords: "reset layout config ui restore broken fix", glyph: "ó°¦›", badge: "Safety", act: "reset-ui" },
-        { name: "Create Manual Btrfs Snapshot",   comment: "Save an instant bootable GRUB recovery snapshot",                    keywords: "snapshot backup btrfs rollback grub",       glyph: "ó°¯", badge: "Safety", act: "snapshot" },
-        { name: "Display & Monitor Settings",     comment: "Arrange monitors, resolutions & scaling visually (nwg-displays)",    keywords: "display settings monitor screen scale resolution", glyph: "ó°¹", badge: "Action", act: "displays" },
-        { name: "Bluetooth Devices",              comment: "Pair headphones, controllers, mice & keyboards",                     keywords: "bluetooth pair headphones audio blueman",   glyph: "ó°‚¯", badge: "Action", cmd: "blueman-manager" },
-        { name: "Wi-Fi & Network Settings",       comment: "Connect to Wi-Fi, Ethernet, or VPN",                                 keywords: "wifi network internet vpn ethernet",        glyph: "ó°¤¨", badge: "Action", cmd: "nm-connection-editor" },
-        { name: "Software Store (Install Apps)",  comment: "Browse & install Arch, AUR, and Flatpak apps visually (bauh)",       keywords: "store apps install software bauh flatpak",  glyph: "ó°–", badge: "App",    act: "store" },
-        { name: "Switch Floating / Tiling Mode",  comment: "Toggle Hybrid Floating Mode <-> Hyprland Auto-Tiling",               keywords: "floating tiling mode hybrid windows layout",glyph: "ó°–²", badge: "Mode",   act: "mode" },
-        { name: "Clipboard History",              comment: "Browse & restore recent copied items (Super + V)",                   keywords: "clipboard copy paste history cliphist",     glyph: "ó°…", badge: "Action", act: "clipboard" },
+        { name: "Safe System Update",             comment: "Check Arch News RSS, snapshot Btrfs & update packages (omi-update)", keywords: "update system upgrade pacman yay arch news", glyph: "󰚰", badge: "Safety", act: "update" },
+        { name: "Take Annotated Screenshot",      comment: "Capture region & draw/annotate in Satty (Super + Shift + S)",        keywords: "screenshot snip capture print satty image", glyph: "󰄀", badge: "Action", act: "screenshot" },
+        { name: "Record Screen (Start / Stop)",   comment: "Capture MP4 screen recording to ~/Videos (wf-recorder)",             keywords: "record screen video capture wf-recorder",   glyph: "󰕧", badge: "Action", act: "record" },
+        { name: "Reset Desktop Layout & Config",  comment: "Back up ~/.config and restore pristine Omi OS defaults",             keywords: "reset layout config ui restore broken fix", glyph: "󰦛", badge: "Safety", act: "reset-ui" },
+        { name: "Create Manual Btrfs Snapshot",   comment: "Save an instant bootable GRUB recovery snapshot",                    keywords: "snapshot backup btrfs rollback grub",       glyph: "󰁯", badge: "Safety", act: "snapshot" },
+        { name: "Display & Monitor Settings",     comment: "Arrange monitors, resolutions & scaling visually (nwg-displays)",    keywords: "display settings monitor screen scale resolution", glyph: "󰍹", badge: "Action", act: "displays" },
+        { name: "Bluetooth Devices",              comment: "Pair headphones, controllers, mice & keyboards",                     keywords: "bluetooth pair headphones audio blueman",   glyph: "󰂯", badge: "Action", cmd: "blueman-manager" },
+        { name: "Wi-Fi & Network Settings",       comment: "Connect to Wi-Fi, Ethernet, or VPN",                                 keywords: "wifi network internet vpn ethernet",        glyph: "󰤨", badge: "Action", cmd: "nm-connection-editor" },
+        { name: "Software Store (Install Apps)",  comment: "Browse & install Arch, AUR, and Flatpak apps visually (bauh)",       keywords: "store apps install software bauh flatpak",  glyph: "󰏖", badge: "App",    act: "store" },
+        { name: "Switch Floating / Tiling Mode",  comment: "Toggle Hybrid Floating Mode <-> Hyprland Auto-Tiling",               keywords: "floating tiling mode hybrid windows layout",glyph: "󰖲", badge: "Mode",   act: "mode" },
+        { name: "Clipboard History",              comment: "Browse & restore recent copied items (Super + V)",                   keywords: "clipboard copy paste history cliphist",     glyph: "󰅍", badge: "Action", act: "clipboard" },
         { name: "Sync & Repair Omi OS",           comment: "1-click pull latest Omi OS fixes from GitHub & reload UI",           keywords: "sync repair fix update omi github reload",             glyph: "↻", badge: "System", act: "sync" },
         { name: "First-Boot Welcome Wizard",      comment: "Re-open guided setup, starter app bundles & 30-sec tour",            keywords: "welcome wizard onboarding setup tour",      glyph: "Auto", badge: "Guide", act: "welcome" },
         { name: "Keybind & Mouse Cheat Sheet",    comment: "View Omi OS shortcuts at a glance (Super + ?)",                      keywords: "cheat sheet keybinds shortcuts help",       glyph: "?",  badge: "Guide",  act: "cheatsheet" }
     ]
 
     readonly property var fallbackApps: [
-        { name: "Kitty Terminal",   comment: "Acrylic terminal with Zsh Plain-English Error Helper", glyph: "ó°†", badge: "App", cmd: "kitty" },
-        { name: "Dolphin Files",    comment: "KDE file manager for folders, drives & trash (Super + E)", glyph: "ó°‰‹", badge: "App", cmd: "dolphin" },
-        { name: "Mozilla Firefox",  comment: "Fast Wayland web browser",                             glyph: "ó°ˆ¹", badge: "App", cmd: "firefox" },
-        { name: "Audio Mixer",      comment: "PipeWire volume & output devices (pavucontrol)",       glyph: "ó°•¾", badge: "App", cmd: "pavucontrol" }
+        { name: "Kitty Terminal",   comment: "Acrylic terminal with Zsh Plain-English Error Helper", glyph: "󰆍", badge: "App", cmd: "kitty" },
+        { name: "Dolphin Files",    comment: "KDE file manager for folders, drives & trash (Super + E)", glyph: "󰉋", badge: "App", cmd: "dolphin" },
+        { name: "Mozilla Firefox",  comment: "Fast Wayland web browser",                             glyph: "󰈹", badge: "App", cmd: "firefox" },
+        { name: "Audio Mixer",      comment: "PipeWire volume & output devices (pavucontrol)",       glyph: "󰕾", badge: "App", cmd: "pavucontrol" }
     ]
 
     property var filteredItems: []
@@ -91,7 +91,7 @@ PanelWindow {
                     isDesktopEntry: false,
                     name: act.name,
                     comment: act.comment,
-                    glyph: act.glyph === "Auto" ? "â˜…" : act.glyph,
+                    glyph: act.glyph === "Auto" ? "★" : act.glyph,
                     badge: act.badge,
                     act: act.act || "",
                     cmd: act.cmd || ""
@@ -117,7 +117,7 @@ PanelWindow {
                         entryRef: entry,
                         name: entry.name,
                         comment: entry.comment || entry.genericName || "Application",
-                        glyph: "ó°€»",
+                        glyph: "󰀻",
                         badge: "App"
                     });
                 }
@@ -212,7 +212,7 @@ PanelWindow {
                     anchors { fill: parent; leftMargin: 14; rightMargin: 14 }
                     spacing: 10
 
-                    Text { text: "ó°‰"; font.family: Theme.monoFont; font.pixelSize: 16; color: Theme.accentBright }
+                    Text { text: "󰍉"; font.family: Theme.monoFont; font.pixelSize: 16; color: Theme.accentBright }
 
                     Item {
                         Layout.fillWidth: true; Layout.fillHeight: true
@@ -220,7 +220,7 @@ PanelWindow {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: searchField.text.length === 0
-                            text: "Search apps or actions (screenshot, update system, reset layout, bluetooth)â€¦"
+                            text: "Search apps or actions (screenshot, update system, reset layout, bluetooth)…"
                             font.family: Theme.fontFamily; font.pixelSize: 13
                             color: Theme.textMuted
                         }
@@ -289,7 +289,7 @@ PanelWindow {
                             color: rowDel.activeRow ? Qt.rgba(1, 1, 1, 0.18) : Theme.pillSurface
                             Text {
                                 anchors.centerIn: parent
-                                text: rowDel.modelData.glyph || "ó°€»"
+                                text: rowDel.modelData.glyph || "󰀻"
                                 font.family: Theme.monoFont; font.pixelSize: 15
                                 color: rowDel.activeRow ? "#FFFFFF" : Theme.accentBright
                             }

@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // ============================================================================
-// Omi OS â€” Windows 11-Style Visual Clipboard History (ClipboardPopup.qml)
+// Omi OS — Windows 11-Style Visual Clipboard History (ClipboardPopup.qml)
 // Triggered via: Win + V (Super + V) or TopBar / Start Menu
 // ============================================================================
 PanelWindow {
@@ -57,7 +57,7 @@ PanelWindow {
                 spacing: 10
 
                 Text {
-                    text: "ó°…"
+                    text: "󰅍"
                     font.family: Theme.monoFont
                     font.pixelSize: 18
                     color: Theme.accentBright
@@ -123,7 +123,7 @@ PanelWindow {
 
                     Text {
                         Layout.alignment: Qt.AlignHCenter
-                        text: "ó°…Œ"
+                        text: "󰅌"
                         font.family: Theme.monoFont
                         font.pixelSize: 28
                         color: Theme.textMuted
