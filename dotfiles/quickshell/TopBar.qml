@@ -100,6 +100,8 @@ Scope {
 
         // Bracketed Monospace Workspaces: [1] [2] [3] [4]
         Rectangle {
+            id: wsContainer
+            property int localWs: Hyprland.focusedWorkspace !== null ? Hyprland.focusedWorkspace.id : 1
             implicitHeight: 23
             implicitWidth: wsRow.implicitWidth + 10
             radius: 6
@@ -109,8 +111,8 @@ Scope {
 
             WheelHandler {
                 onWheel: event => {
-                    if (event.angleDelta.y > 0) Hyprland.dispatch("workspace e-1");
-                    else if (event.angleDelta.y < 0) Hyprland.dispatch("workspace e+1");
+                    if (event.angleDelta.y > 0) Quickshell.execDetached(["hyprctl", "dispatch", "workspace", "e-1"]);
+                    else if (event.angleDelta.y < 0) Quickshell.execDetached(["hyprctl", "dispatch", "workspace", "e+1"]);
                 }
             }
 
@@ -125,7 +127,7 @@ Scope {
                     Rectangle {
                         id: wsItem
                         required property int modelData
-                        readonly property bool active: Hyprland.focusedWorkspace !== null && Hyprland.focusedWorkspace.id === modelData
+                        readonly property bool active: (Hyprland.focusedWorkspace !== null ? Hyprland.focusedWorkspace.id : wsContainer.localWs) === modelData
 
                         implicitHeight: 19
                         implicitWidth: wsTxt.implicitWidth + 10
@@ -144,7 +146,10 @@ Scope {
 
                         MouseArea {
                             anchors.fill: parent; cursorShape: Qt.PointingHandCursor
-                            onClicked: Hyprland.dispatch("workspace " + wsItem.modelData)
+                            onClicked: {
+                                wsContainer.localWs = wsItem.modelData;
+                                Quickshell.execDetached(["hyprctl", "dispatch", "workspace", String(wsItem.modelData)]);
+                            }
                         }
                     }
                 }
