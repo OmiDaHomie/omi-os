@@ -198,14 +198,15 @@ Singleton {
     property var minimizedClasses: ({})
     property var minimizedWindows: []
 
-    property int cpuPercent: 14
-    property int cpuTempC: 52
-    property int gpuUsagePercent: 11
-    property int gpuTempC: 39
-    property int ramPercent: 24
-    property string ramUsedGiB: "4.2"
-    property string ramLabel: "4.2 / 16.0 GiB"
-    property string storageTotalGiB: "64"
+    property int cpuPercent: 0
+    property int cpuTempC: 0
+    property int gpuUsagePercent: 0
+    property int gpuTempC: 0
+    property int ramPercent: 0
+    property string ramUsedGiB: "--"
+    property string ramTotalGiB: "--"
+    property string ramLabel: "-- / -- GiB"
+    property string storageTotalGiB: "--"
 
     property bool hasBattery: false
     property int batteryPercent: 100
@@ -610,21 +611,21 @@ Singleton {
         id: metricsProc
         command: ["sh", "-c",
             "CPU_RAW=$(awk '/^cpu / {idle=$5+$6; total=$2+$3+$4+$5+$6+$7+$8; printf \"%d|%d\", idle, total}' /proc/stat 2>/dev/null || echo '0|0'); " +
-            "MEM=$(awk '/MemTotal/ {t=$2} /MemAvailable/ {a=$2} END {u=t-a; if(t>0) printf \"%d|%.1f|%.1f / %.1f GiB\", (u*100)/t, u/1048576, u/1048576, t/1048576; else print \"24|4.2|4.2 / 16.0 GiB\"}' /proc/meminfo 2>/dev/null); " +
+            "MEM=$(awk '/MemTotal/ {t=$2} /MemAvailable/ {a=$2} END {u=t-a; if(t>0) printf \"%d|%.1f|%.1f|%.1f / %.1f GiB\", (u*100)/t, u/1048576, t/1048576, u/1048576, t/1048576; else print \"0|--|--|-- / -- GiB\"}' /proc/meminfo 2>/dev/null); " +
             "CPU_T=$(for h in /sys/class/hwmon/hwmon*; do n=$(cat \"$h/name\" 2>/dev/null || true); case \"$n\" in k10temp|coretemp|zenpower|cpu_thermal|acpitz) awk '{printf \"%d\", $1/1000}' \"$h/temp1_input\" 2>/dev/null && break;; esac; done); " +
             "GPU_T=$(for h in /sys/class/hwmon/hwmon*; do n=$(cat \"$h/name\" 2>/dev/null || true); case \"$n\" in amdgpu|nouveau|i915|xe) awk '{printf \"%d\", $1/1000}' \"$h/temp1_input\" 2>/dev/null && break;; esac; done); " +
             "NV_ACTIVE=$(grep -l '^active$' /sys/bus/pci/devices/*/power/runtime_status 2>/dev/null | head -n1 || true); " +
-            "[ -z \"$GPU_T\" ] && [ -n \"$NV_ACTIVE\" ] && command -v nvidia-smi >/dev/null 2>&1 && GPU_T=$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1); " +
+            "[ -z \"$GPU_T\" ] && [ -n \"$NV_ACTIVE\" ] && command -v nvidia-smi >/dev/null 2>&1 && GPU_T=$(timeout 1 nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1); " +
             "GPU_U=$(cat /sys/class/drm/card*/device/gpu_busy_percent 2>/dev/null | head -n1); " +
-            "[ -z \"$GPU_U\" ] && [ -n \"$NV_ACTIVE\" ] && command -v nvidia-smi >/dev/null 2>&1 && GPU_U=$(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1); " +
+            "[ -z \"$GPU_U\" ] && [ -n \"$NV_ACTIVE\" ] && command -v nvidia-smi >/dev/null 2>&1 && GPU_U=$(timeout 1 nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1); " +
             "BAT=$(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -n1 || true); " +
             "DISK_G=$(df -BG / 2>/dev/null | awk 'NR==2 {gsub(/G/,\"\",$2); print $2}'); " +
-            "VOL=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null || echo 'Volume: 0.68'); " +
-            "WIFI_STATE=$(nmcli -t -f WIFI g 2>/dev/null || echo 'enabled'); " +
-            "WIFI_SSID=$(nmcli -t -f ACTIVE,SSID dev wifi 2>/dev/null | awk -F: '/^yes:/ {print $2; exit}'); " +
-            "BT_STATE=$(bluetoothctl show 2>/dev/null | awk '/Powered:/ {print $2; exit}'); " +
-            "SINKS=$(wpctl status 2>/dev/null | awk '/Sinks:/,/Sources:/ {if ($0 ~ /[0-9]+\\./) {gsub(/│|├|└|─/, \"\"); print}}' | head -n 5 | tr '\\n' ';'); " +
-            "printf '%s\\n%s\\n%s|%s|%s|%s|%s\\n%s\\n%s|%s\\n%s\\n%s\\n' \"$CPU_RAW\" \"$MEM\" \"${CPU_T:-54}\" \"${GPU_T:-38}\" \"${GPU_U:-12}\" \"${DISK_G:-64}\" \"${BAT:-NONE}\" \"$VOL\" \"$WIFI_STATE\" \"$WIFI_SSID\" \"$BT_STATE\" \"$SINKS\""
+            "VOL=$(timeout 1 wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null || echo 'Volume: 0.68'); " +
+            "WIFI_STATE=$(timeout 1 nmcli -t -f WIFI g 2>/dev/null || echo 'enabled'); " +
+            "WIFI_SSID=$(timeout 1 nmcli -t -f ACTIVE,SSID dev wifi 2>/dev/null | awk -F: '/^yes:/ {print $2; exit}'); " +
+            "BT_STATE=$(timeout 1 bluetoothctl show </dev/null 2>/dev/null | awk '/Powered:/ {print $2; exit}'); " +
+            "SINKS=$(timeout 1 wpctl status 2>/dev/null | awk '/Sinks:/,/Sources:/ {if ($0 ~ /[0-9]+\\./) {gsub(/│|├|└|─/, \"\"); print}}' | head -n 5 | tr '\\n' ';'); " +
+            "printf '%s\\n%s\\n%s|%s|%s|%s|%s\\n%s\\n%s|%s\\n%s\\n%s\\n' \"$CPU_RAW\" \"$MEM\" \"${CPU_T:-0}\" \"${GPU_T:-0}\" \"${GPU_U:-0}\" \"${DISK_G:---}\" \"${BAT:-NONE}\" \"$VOL\" \"$WIFI_STATE\" \"$WIFI_SSID\" \"$BT_STATE\" \"$SINKS\""
         ]
         running: true
         stdout: StdioCollector {
@@ -647,7 +648,8 @@ Singleton {
                     const mp = parseInt(mParts[0]);
                     if (!isNaN(mp)) state.ramPercent = mp;
                     if (mParts.length > 1 && mParts[1]) state.ramUsedGiB = mParts[1];
-                    if (mParts.length > 2 && mParts[2]) state.ramLabel = mParts[2];
+                    if (mParts.length > 2 && mParts[2]) state.ramTotalGiB = mParts[2];
+                    if (mParts.length > 3 && mParts[3]) state.ramLabel = mParts[3];
                 }
                 if (lines.length >= 3) {
                     const hw = lines[2].split("|");

@@ -268,7 +268,7 @@ PanelWindow {
                         model: [
                             { val: ShellState.gpuTempC + "Â°C",       sub: "GPU temp", foot: ShellState.gpuUsagePercent + "% Usage",     ratio: Math.min(0.95, Math.max(0.18, ShellState.gpuTempC / 95.0)) },
                             { val: ShellState.cpuTempC + "Â°C",       sub: "CPU temp", foot: ShellState.cpuPercent + "% Usage",          ratio: Math.min(0.95, Math.max(0.20, ShellState.cpuTempC / 95.0)) },
-                            { val: ShellState.ramUsedGiB + " GiB",   sub: "Memory",   foot: ShellState.storageTotalGiB + " GiB Storage",ratio: Math.min(0.95, Math.max(0.22, ShellState.ramPercent / 100.0)) }
+                            { val: ShellState.ramUsedGiB + " GiB",   sub: "Memory",   foot: "of " + ShellState.ramTotalGiB + " GiB RAM",ratio: Math.min(0.95, Math.max(0.10, ShellState.ramPercent / 100.0)) }
                         ]
 
                         Rectangle {
