@@ -35,7 +35,8 @@ journalctl -b -p err --no-pager | tail -n 40
 ```
 
 ## Visual Vision & Interactive Reference
-Read these images with `read_file` to see the exact target look & feel:
+Read the walkthrough video or individual screenshots with `read_file` to see the exact target look & feel:
+- `docs/vision/omi-os-vision-walkthrough.mp4` — 16s 720p H.264 walkthrough of the target UI and all interactive states
 - `docs/vision/01-target-desktop-mockup.jpg` — Primary desktop aesthetic (obsidian/slate dark glass, coral accents, slim 34px top bar, centered dashboard with radial gauges, bottom dock, obsidian-copper wave wallpaper)
 - `docs/vision/02-target-dolphin-mockup.jpg` — Target Dolphin file manager look
 - `docs/vision/03-demo-desktop-and-dolphin.png` — Live interactive preview showing desktop + Dolphin
