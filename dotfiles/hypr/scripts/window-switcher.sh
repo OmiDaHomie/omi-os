@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Omi OS — Classic Visual Alt+Tab Window Switcher
-# Prefers hyprswitch GUI if running, falls back to styled Rofi window switcher,
-# and finally native Hyprland cyclenext so Alt+Tab never fails.
 # ==============================================================================
 set -euo pipefail
 
@@ -18,8 +16,8 @@ elif command -v rofi >/dev/null 2>&1; then
     exec rofi -show window -theme "$HOME/.config/rofi/window-switcher.rasi"
 else
     if [[ "$DIRECTION" == "prev" ]]; then
-        exec hyprctl dispatch cyclenext prev
+        exec hyprctl dispatch "hl.dsp.window.cycle_next({ prev = true })"
     else
-        exec hyprctl dispatch cyclenext
+        exec hyprctl dispatch "hl.dsp.window.cycle_next()"
     fi
 fi

@@ -265,8 +265,8 @@ for mod in "${MODULES[@]}"; do
     fi
 done
 
-# Run GPU auto-detection into ~/.config/hypr/gpu.conf
-run_cmd "$REPO_ROOT/scripts/omi-gpu-detect" "$CONFIG_TARGET/hypr/gpu.conf"
+# Run GPU auto-detection into ~/.config/hypr/gpu.lua
+run_cmd "$REPO_ROOT/scripts/omi-gpu-detect" "$CONFIG_TARGET/hypr/gpu.lua"
 
 # ------------------------------------------------------------------------------
 # 5. Wire Zsh Plain-English Error Helper & Terminal Greeting

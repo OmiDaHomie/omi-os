@@ -233,7 +233,7 @@ chmod 440 /etc/sudoers.d/10-wheel
 
 # Auto-detect GPU profile for installed user
 if command -v omi-gpu-detect >/dev/null 2>&1; then
-    su - "${USERNAME}" -c "omi-gpu-detect \$HOME/.config/hypr/gpu.conf" || true
+    su - "${USERNAME}" -c "omi-gpu-detect \$HOME/.config/hypr/gpu.lua" || true
 fi
 
 # Enable desktop services

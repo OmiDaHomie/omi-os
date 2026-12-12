@@ -11,14 +11,14 @@ export XDG_CURRENT_DESKTOP=Hyprland
 export XDG_SESSION_DESKTOP=Hyprland
 
 # Belt-and-suspenders: ensure dotfiles exist in $HOME
-if [[ ! -f "$HOME/.config/hypr/hyprland.conf" && -d /etc/skel/.config ]]; then
+if [[ ! -f "$HOME/.config/hypr/hyprland.lua" && -d /etc/skel/.config ]]; then
     mkdir -p "$HOME/.config"
     cp -rn /etc/skel/. "$HOME/" 2>/dev/null || true
 fi
 
 # Generate GPU env profile on first start
 if command -v omi-gpu-detect >/dev/null 2>&1; then
-    omi-gpu-detect "$HOME/.config/hypr/gpu.conf" >/dev/null 2>&1 || true
+    omi-gpu-detect "$HOME/.config/hypr/gpu.lua" >/dev/null 2>&1 || true
 fi
 
 # If booted with nomodeset / Safe Graphics, force software rendering cleanly

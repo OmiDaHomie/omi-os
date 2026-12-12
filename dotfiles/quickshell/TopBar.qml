@@ -111,8 +111,8 @@ Scope {
 
             WheelHandler {
                 onWheel: event => {
-                    if (event.angleDelta.y > 0) Quickshell.execDetached(["hyprctl", "dispatch", "workspace", "e-1"]);
-                    else if (event.angleDelta.y < 0) Quickshell.execDetached(["hyprctl", "dispatch", "workspace", "e+1"]);
+                    if (event.angleDelta.y > 0) Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.focus({ workspace = 'e-1' })"]);
+                    else if (event.angleDelta.y < 0) Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.focus({ workspace = 'e+1' })"]);
                 }
             }
 
@@ -148,7 +148,7 @@ Scope {
                             anchors.fill: parent; cursorShape: Qt.PointingHandCursor
                             onClicked: {
                                 wsContainer.localWs = wsItem.modelData;
-                                Quickshell.execDetached(["hyprctl", "dispatch", "workspace", String(wsItem.modelData)]);
+                                Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.focus({ workspace = " + wsItem.modelData + " })"]);
                             }
                         }
                     }
@@ -375,7 +375,7 @@ Scope {
                         { t: "Task Manager",     act: "tasks",          danger: false },
                         { t: "Lock Screen",      cmd: ["sh", "-c", "hyprlock || loginctl lock-session"], danger: false },
                         { t: "Sleep",            cmd: ["systemctl", "suspend"],  danger: false },
-                        { t: "Sign Out",         cmd: ["hyprctl", "dispatch", "exit"], danger: false },
+                        { t: "Sign Out",         cmd: ["hyprctl", "dispatch", "hl.dsp.exit()"], danger: false },
                         { t: "Restart",          cmd: ["systemctl", "reboot"],   danger: false },
                         { t: "Power Off",        cmd: ["systemctl", "poweroff"], danger: true }
                     ]

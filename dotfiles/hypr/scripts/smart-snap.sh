@@ -1,21 +1,13 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Omi OS — Smart Window Snap (Super + Shift + Arrow Keys)
-# - If active window is FLOATING: snaps cleanly to screen Left / Right / Top
-#   (maximize) / Bottom (restore centered), just like Windows 11 / macOS!
-# - If active window is TILED: moves the tiled window in that direction.
 # ==============================================================================
 set -euo pipefail
 
 DIR="${1:-left}"
 
 if ! command -v jq >/dev/null 2>&1; then
-    case "$DIR" in
-        left)  exec hyprctl dispatch movewindow l ;;
-        right) exec hyprctl dispatch movewindow r ;;
-        up)    exec hyprctl dispatch movewindow u ;;
-        down)  exec hyprctl dispatch movewindow d ;;
-    esac
+    exec hyprctl dispatch "hl.dsp.window.move({ direction = '${DIR}' })"
 fi
 
 WIN_JSON="$(hyprctl -j activewindow 2>/dev/null || echo '{}')"
@@ -28,7 +20,6 @@ if [[ "$IS_FLOATING" == "true" ]]; then
     MX="$(printf '%s' "$MON_JSON" | jq -r '.x')"
     MY="$(printf '%s' "$MON_JSON" | jq -r '.y')"
 
-    # Reserve comfortable margins for TopBar (52px) and Bottom Dock (76px)
     TOP_PAD=56
     BOT_PAD=80
     GAP=14
@@ -38,25 +29,20 @@ if [[ "$IS_FLOATING" == "true" ]]; then
 
     case "$DIR" in
         left)
-            hyprctl --batch "dispatch resizeactive exact ${HALF_W} ${USABLE_H}; dispatch moveactive exact $((MX + GAP)) $((MY + TOP_PAD))"
+            hyprctl eval "hl.dispatch(hl.dsp.window.resize({ exact = true, x = ${HALF_W}, y = ${USABLE_H} })); hl.dispatch(hl.dsp.window.move({ exact = true, x = $((MX + GAP)), y = $((MY + TOP_PAD)) }))"
             ;;
         right)
-            hyprctl --batch "dispatch resizeactive exact ${HALF_W} ${USABLE_H}; dispatch moveactive exact $((MX + GAP + HALF_W + GAP)) $((MY + TOP_PAD))"
+            hyprctl eval "hl.dispatch(hl.dsp.window.resize({ exact = true, x = ${HALF_W}, y = ${USABLE_H} })); hl.dispatch(hl.dsp.window.move({ exact = true, x = $((MX + GAP + HALF_W + GAP)), y = $((MY + TOP_PAD)) }))"
             ;;
         up)
-            hyprctl --batch "dispatch resizeactive exact ${USABLE_W} ${USABLE_H}; dispatch moveactive exact $((MX + GAP)) $((MY + TOP_PAD))"
+            hyprctl eval "hl.dispatch(hl.dsp.window.resize({ exact = true, x = ${USABLE_W}, y = ${USABLE_H} })); hl.dispatch(hl.dsp.window.move({ exact = true, x = $((MX + GAP)), y = $((MY + TOP_PAD)) }))"
             ;;
         down)
             CENTER_W=$(( USABLE_W * 65 / 100 ))
             CENTER_H=$(( USABLE_H * 72 / 100 ))
-            hyprctl --batch "dispatch resizeactive exact ${CENTER_W} ${CENTER_H}; dispatch centerwindow"
+            hyprctl eval "hl.dispatch(hl.dsp.window.resize({ exact = true, x = ${CENTER_W}, y = ${CENTER_H} })); hl.dispatch(hl.dsp.window.center())"
             ;;
     esac
 else
-    case "$DIR" in
-        left)  hyprctl dispatch movewindow l ;;
-        right) hyprctl dispatch movewindow r ;;
-        up)    hyprctl dispatch movewindow u ;;
-        down)  hyprctl dispatch movewindow d ;;
-    esac
+    hyprctl dispatch "hl.dsp.window.move({ direction = '${DIR}' })"
 fi

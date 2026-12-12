@@ -210,7 +210,8 @@ PanelWindow {
                         border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.09)
 
                         RowLayout {
-                            anchors { fill: parent; leftMargin: 12; rightMargin: 12 }; spacing: 10
+                            anchors { fill: parent; leftMargin: 12; rightMargin: 12 }
+                            spacing: 10
                             Text { text: "󰕾"; font.family: Theme.monoFont; font.pixelSize: 14; color: Theme.textSecondary }
                             Item {
                                 Layout.fillWidth: true; implicitHeight: 16
@@ -235,7 +236,8 @@ PanelWindow {
                         border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.09)
 
                         RowLayout {
-                            anchors { fill: parent; leftMargin: 12; rightMargin: 12 }; spacing: 10
+                            anchors { fill: parent; leftMargin: 12; rightMargin: 12 }
+                            spacing: 10
                             Text { text: "󰃠"; font.family: Theme.monoFont; font.pixelSize: 14; color: Theme.textSecondary }
                             Item {
                                 Layout.fillWidth: true; implicitHeight: 16
