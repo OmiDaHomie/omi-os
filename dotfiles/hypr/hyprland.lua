@@ -13,6 +13,147 @@ hl.monitor({
     position = "auto",
     scale    = 1,
 })
+pcall(dofile, home .. "/.config/hypr/monitors.lua")
+pcall(dofile, home .. "/.config/hypr/workspaces.lua")
+
+-----------------------------------------------------------
+---- SYNCHRONIZED MULTI-MONITOR VIRTUAL DESKTOPS (1..9) ----
+-----------------------------------------------------------
+-- Deterministic mapping: enabled non-mirror monitors sorted by id (0, 1, 2...)
+-- Monitor index m -> Desktop d (1..9) uses workspace (m * 10 + d):
+--   Monitor 0 (e.g. DP-3):     workspaces 1..9
+--   Monitor 1 (e.g. HDMI-A-1): workspaces 11..19
+omi_desktop = {}
+
+function omi_desktop.get_monitors()
+    local ok, mons = pcall(hl.get_monitors)
+    if not ok or type(mons) ~= "table" then
+        return {}
+    end
+    local active = {}
+    for _, m in ipairs(mons) do
+        if m and m.name and m.enabled ~= false and not m.is_mirror then
+            active[#active + 1] = m
+        end
+    end
+    table.sort(active, function(a, b)
+        local aid = tonumber(a.id) or 0
+        local bid = tonumber(b.id) or 0
+        if aid ~= bid then
+            return aid < bid
+        end
+        return tostring(a.name) < tostring(b.name)
+    end)
+    return active
+end
+
+function omi_desktop.sync_rules()
+    local mons = omi_desktop.get_monitors()
+    for idx, mon in ipairs(mons) do
+        local base = (idx - 1) * 10
+        for d = 1, 9 do
+            pcall(hl.workspace_rule, {
+                workspace = tostring(base + d),
+                monitor   = mon.name,
+                default   = (d == 1),
+            })
+        end
+    end
+end
+
+function omi_desktop.current()
+    local ok, aw = pcall(hl.get_active_workspace)
+    local ws_id = (ok and aw and tonumber(aw.id)) or 1
+    if ws_id < 1 then
+        return 1
+    end
+    return ((ws_id - 1) % 10) + 1
+end
+
+function omi_desktop.switch(desktop)
+    local d = math.floor(tonumber(desktop) or 1)
+    if d < 1 then d = 1 end
+    if d > 9 then d = 9 end
+
+    local mons = omi_desktop.get_monitors()
+    if #mons == 0 then
+        hl.dispatch(hl.dsp.focus({ workspace = d }))
+        return
+    end
+
+    local ok_am, orig_mon = pcall(hl.get_active_monitor)
+    local orig_name = (ok_am and orig_mon and orig_mon.name) or nil
+
+    -- Ensure target workspaces belong to their assigned monitors (prevents cross-monitor swaps)
+    for idx, mon in ipairs(mons) do
+        local target_ws = (idx - 1) * 10 + d
+        local ok_ws, existing = pcall(hl.get_workspace, target_ws)
+        if ok_ws and existing and existing.monitor and existing.monitor.name ~= mon.name then
+            hl.dispatch(hl.dsp.workspace.move({ workspace = target_ws, monitor = mon.name }))
+        end
+    end
+
+    -- Switch every monitor to its synchronized Desktop d workspace
+    for idx, mon in ipairs(mons) do
+        local target_ws = (idx - 1) * 10 + d
+        hl.dispatch(hl.dsp.focus({ monitor = mon.name }))
+        hl.dispatch(hl.dsp.focus({ workspace = target_ws }))
+    end
+
+    -- Restore focus to whichever monitor was originally focused
+    if orig_name then
+        hl.dispatch(hl.dsp.focus({ monitor = orig_name }))
+    end
+end
+
+function omi_desktop.step(delta, max_desktops)
+    local step = tonumber(delta) or 1
+    local cur = omi_desktop.current()
+    local max_d = tonumber(max_desktops) or 4
+    local target
+    if cur <= max_d then
+        target = ((cur - 1 + step) % max_d) + 1
+    else
+        target = math.max(1, math.min(9, cur + step))
+    end
+    omi_desktop.switch(target)
+end
+
+function omi_desktop.move(desktop)
+    local d = math.floor(tonumber(desktop) or 1)
+    if d < 1 then d = 1 end
+    if d > 9 then d = 9 end
+
+    local mons = omi_desktop.get_monitors()
+    if #mons == 0 then
+        hl.dispatch(hl.dsp.window.move({ workspace = d }))
+        return
+    end
+
+    local ok_win, win = pcall(hl.get_active_window)
+    local ok_am, am = pcall(hl.get_active_monitor)
+    local mon_name = (ok_win and win and win.monitor and win.monitor.name)
+        or (ok_am and am and am.name)
+        or mons[1].name
+
+    local mon_idx = 0
+    for idx, mon in ipairs(mons) do
+        if mon.name == mon_name then
+            mon_idx = idx - 1
+            break
+        end
+    end
+
+    local target_ws = mon_idx * 10 + d
+    if ok_win and win then
+        hl.dispatch(hl.dsp.window.move({ workspace = target_ws, silent = true }))
+    end
+    omi_desktop.switch(d)
+end
+
+omi_desktop.sync_rules()
+hl.on("monitor.added", function() omi_desktop.sync_rules() end)
+hl.on("monitor.removed", function() omi_desktop.sync_rules() end)
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -34,6 +175,7 @@ hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 ---- AUTOSTART ----
 -------------------
 hl.on("hyprland.start", function()
+    omi_desktop.sync_rules()
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd("sh -c 'if [ -x /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 ]; then /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1; else systemctl --user start hyprpolkitagent || /usr/lib/hyprpolkitagent; fi'")
@@ -41,6 +183,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
     hl.exec_cmd("sh -c 'bash \"$HOME/.config/hypr/wallpapers/apply-wallpaper.sh\" obsidian-waves'")
+    hl.exec_cmd("sh -c 'command -v hyprsunset >/dev/null 2>&1 && (pgrep -x hyprsunset >/dev/null 2>&1 || hyprsunset --identity &)'")
     hl.exec_cmd("sh -c 'command -v hyprswitch >/dev/null 2>&1 && hyprswitch init --show-title --size-factor 5.5 --workspaces-per-row 4 &'")
     hl.exec_cmd("sh -c 'quickshell -p \"$HOME/.config/quickshell/shell.qml\" > /tmp/omi-quickshell.log 2>&1 || notify-send -u critical \"Omi OS Shell Error\" \"Quickshell failed to start. Check /tmp/omi-quickshell.log (Super+Enter for terminal).\"'")
 end)
@@ -195,8 +338,8 @@ local scripts = home .. "/.config/hypr/scripts"
 -- 1. Mouse Window Manipulation
 hl.bind("SUPER + mouse:272",  hl.dsp.window.drag(),   { mouse = true })
 hl.bind("SUPER + mouse:273",  hl.dsp.window.resize(), { mouse = true })
-hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind("SUPER + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+hl.bind("SUPER + mouse_down", function() omi_desktop.step(1) end)
+hl.bind("SUPER + mouse_up",   function() omi_desktop.step(-1) end)
 
 -- 2. Windows Muscle-Memory Essentials & Quickshell Overlays
 hl.bind("SUPER + SUPER_L", hl.dsp.exec_cmd("sh -c 'qs ipc call omi toggleLauncher 2>/dev/null || rofi -show drun'"), { release = true })
@@ -241,12 +384,10 @@ hl.bind("SUPER + SHIFT + Right", hl.dsp.exec_cmd(scripts .. "/smart-snap.sh righ
 hl.bind("SUPER + SHIFT + Up",    hl.dsp.exec_cmd(scripts .. "/smart-snap.sh up"))
 hl.bind("SUPER + SHIFT + Down",  hl.dsp.exec_cmd(scripts .. "/smart-snap.sh down"))
 
--- 5. Workspaces (1..9 switch, 1..4 move window)
+-- 5. Synchronized Multi-Monitor Virtual Desktops (1..9 switch & move window)
 for i = 1, 9 do
-    hl.bind("SUPER + " .. i, hl.dsp.focus({ workspace = i }))
-end
-for i = 1, 4 do
-    hl.bind("SUPER + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
+    hl.bind("SUPER + " .. i, function() omi_desktop.switch(i) end)
+    hl.bind("SUPER + SHIFT + " .. i, function() omi_desktop.move(i) end)
 end
 
 -- 6. Media, Volume, Brightness & Snipping Tool
@@ -257,8 +398,8 @@ hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_
 hl.bind("XF86AudioPlay",         hl.dsp.exec_cmd("playerctl play-pause"),                             { locked = true })
 hl.bind("XF86AudioNext",         hl.dsp.exec_cmd("playerctl next"),                                   { locked = true })
 hl.bind("XF86AudioPrev",         hl.dsp.exec_cmd("playerctl previous"),                               { locked = true })
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set +5%"),                            { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"),                            { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd(scripts .. "/brightness.sh up 5"),                   { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(scripts .. "/brightness.sh down 5"),                 { locked = true, repeating = true })
 
 local screenshot_cmd = "sh -c 'mkdir -p \"$HOME/Pictures/Screenshots\"; grim -g \"$(slurp)\" - | satty --filename - --copy-command wl-copy --output-filename \"$HOME/Pictures/Screenshots/omi-$(date +%Y%m%d-%H%M%S).png\"'"
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd(screenshot_cmd))

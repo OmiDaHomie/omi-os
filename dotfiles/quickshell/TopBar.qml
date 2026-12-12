@@ -101,7 +101,12 @@ Scope {
         // Bracketed Monospace Workspaces: [1] [2] [3] [4]
         Rectangle {
             id: wsContainer
-            property int localWs: Hyprland.focusedWorkspace !== null ? Hyprland.focusedWorkspace.id : 1
+            function wsToDesktop(wsId) {
+                if (wsId === null || wsId === undefined || wsId < 1) return 1;
+                return ((wsId - 1) % 10) + 1;
+            }
+            property int localWs: Hyprland.focusedWorkspace !== null ? wsToDesktop(Hyprland.focusedWorkspace.id) : 1
+            readonly property int currentDesktop: Hyprland.focusedWorkspace !== null ? wsToDesktop(Hyprland.focusedWorkspace.id) : localWs
             implicitHeight: 23
             implicitWidth: wsRow.implicitWidth + 10
             radius: 6
@@ -111,8 +116,8 @@ Scope {
 
             WheelHandler {
                 onWheel: event => {
-                    if (event.angleDelta.y > 0) Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.focus({ workspace = 'e-1' })"]);
-                    else if (event.angleDelta.y < 0) Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.focus({ workspace = 'e+1' })"]);
+                    if (event.angleDelta.y > 0) Quickshell.execDetached([Quickshell.env("HOME") + "/.config/hypr/scripts/switch-desktop.sh", "prev"]);
+                    else if (event.angleDelta.y < 0) Quickshell.execDetached([Quickshell.env("HOME") + "/.config/hypr/scripts/switch-desktop.sh", "next"]);
                 }
             }
 
@@ -127,7 +132,7 @@ Scope {
                     Rectangle {
                         id: wsItem
                         required property int modelData
-                        readonly property bool active: (Hyprland.focusedWorkspace !== null ? Hyprland.focusedWorkspace.id : wsContainer.localWs) === modelData
+                        readonly property bool active: wsContainer.currentDesktop === modelData
 
                         implicitHeight: 19
                         implicitWidth: wsTxt.implicitWidth + 10
@@ -148,7 +153,7 @@ Scope {
                             anchors.fill: parent; cursorShape: Qt.PointingHandCursor
                             onClicked: {
                                 wsContainer.localWs = wsItem.modelData;
-                                Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.focus({ workspace = " + wsItem.modelData + " })"]);
+                                Quickshell.execDetached([Quickshell.env("HOME") + "/.config/hypr/scripts/switch-desktop.sh", "switch", String(wsItem.modelData)]);
                             }
                         }
                     }

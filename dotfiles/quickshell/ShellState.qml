@@ -271,7 +271,7 @@ Singleton {
 
     function openSoftwareStore() {
         closeAllPopups();
-        runShell("plasma-discover || bauh || kitty --title 'Omi App Installer' -e sh -c 'sudo pacman -S --needed discover flatpak && plasma-discover'");
+        runShell("$HOME/.config/hypr/scripts/open-shop.sh");
     }
 
     function syncOmiOs() {

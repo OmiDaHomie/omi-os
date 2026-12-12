@@ -1,4 +1,5 @@
 import Quickshell
+import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Mpris
 import QtQuick
@@ -36,9 +37,27 @@ PanelWindow {
 
     property bool nightLightOn: false
     property bool collapsed: false
-    property int brightnessPct: 80
+    property int brightnessPct: 100
     readonly property var player: (Mpris.players && Mpris.players.values && Mpris.players.values.length > 0)
                                   ? Mpris.players.values[0] : null
+
+    onVisibleChanged: {
+        if (visible) brightnessReadProc.running = true;
+    }
+
+    Process {
+        id: brightnessReadProc
+        command: ["sh", "-c", "\"$HOME/.config/hypr/scripts/brightness.sh\" get"]
+        running: true
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const val = parseInt(this.text.trim(), 10);
+                if (!isNaN(val) && val >= 10 && val <= 100) {
+                    dashWin.brightnessPct = val;
+                }
+            }
+        }
+    }
 
     MouseArea {
         anchors.fill: parent
@@ -191,7 +210,9 @@ PanelWindow {
                                     else if (a === "bt") ShellState.setBluetoothEnabled(!ShellState.bluetoothEnabled);
                                     else if (a === "night") {
                                         dashWin.nightLightOn = !dashWin.nightLightOn;
-                                        ShellState.runShell(dashWin.nightLightOn ? "hyprsunset -t 4200 &" : "pkill hyprsunset");
+                                        ShellState.runShell(dashWin.nightLightOn
+                                            ? "hyprctl hyprsunset temperature 4200 || (setsid -f hyprsunset -t 4200 </dev/null >/dev/null 2>&1)"
+                                            : "hyprctl hyprsunset identity || true");
                                     } else if (a === "float") ShellState.toggleDesktopMode();
                                 }
                             }
@@ -250,8 +271,10 @@ PanelWindow {
                                 MouseArea {
                                     anchors.fill: parent; cursorShape: Qt.PointingHandCursor
                                     function setB(mx) {
-                                        dashWin.brightnessPct = Math.max(10, Math.min(100, Math.round((mx / width) * 100)));
-                                        ShellState.runShell("brightnessctl set " + dashWin.brightnessPct + "%");
+                                        const pct = Math.max(10, Math.min(100, Math.round((mx / width) * 100)));
+                                        if (pct === dashWin.brightnessPct) return;
+                                        dashWin.brightnessPct = pct;
+                                        ShellState.runShell("\"$HOME/.config/hypr/scripts/brightness.sh\" set " + pct);
                                     }
                                     onPressed: mouse => setB(mouse.x)
                                     onPositionChanged: mouse => { if (pressed) setB(mouse.x); }
