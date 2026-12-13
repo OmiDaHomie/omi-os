@@ -210,7 +210,7 @@ cat << 'GREET_EOF' > /mnt/etc/greetd/config.toml
 vt = 1
 
 [default_session]
-command = "tuigreet --time --remember --remember-user-session --cmd Hyprland"
+command = "tuigreet --time --remember --remember-user-session --cmd start-hyprland"
 user = "greeter"
 GREET_EOF
 
