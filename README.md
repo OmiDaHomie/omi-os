@@ -2,6 +2,8 @@
 
 > **"Zero-Friction Hyprland"** — A sleek, dark-mode Arch Linux desktop powered by **Hyprland** and **Quickshell**, crafted to be effortless and intuitive to pilot with either a mouse/trackpad or familiar shortcuts.
 
+![Omi OS Desktop & Dolphin Preview](docs/vision/03-demo-desktop-and-dolphin.png)
+
 ---
 
 ## Core UX Philosophy: "Hyprland's Customizability + Windows' Ease of Use"
@@ -61,6 +63,15 @@ Press **`Super + ?`** (or click the **`?`** button in the Top Bar) at any time t
 
 ---
 
+## Architecture & Tradeoffs
+
+- **Quickshell QML Shell + Persistent Hyprland `runtime.conf`:** Visual controls (`TopBar`, `Dock`, `ControlCenter`, `Hyprland Studio`) write standard Hyprland syntax directly into `~/.config/hypr/runtime.conf` and dispatch live changes via `hyprctl`.
+  - *Tradeoff:* Users get instant GUI sliders for blur, gaps, animations, and tiling/floating mode without losing plain-text dotfile hackability.
+- **Bounded Telemetry & IPC (`ShellState.qml`):** System status queries (`bluetoothctl`, `nmcli`, `wpctl`) run with explicit timeouts so a stalled peripheral daemon never freezes the top bar or control center.
+- **Reproducible ArchISO + Browser Simulator (`preview/`):** Ships both a live bootable `mkarchiso` profile (with a 3-step installer and Discover + Flathub store) and an interactive HTML/JS desktop simulator for rapid UI iteration on Windows/macOS without spinning up a VM.
+
+---
+
 ## Repository Structure
 
 ```text
@@ -89,7 +100,7 @@ omi-os/
 `install-local.sh` installs required packages from official Arch `[extra]` repositories, safely backs up any existing configs into `~/.config/omi-os-backup-<timestamp>/`, and symlinks the Omi OS desktop:
 
 ```bash
-git clone https://github.com/omi-os/omi-os.git
+git clone https://github.com/OmiDaHomie/omi-os.git
 cd omi-os
 
 # Preview changes safely first (optional):
